@@ -1,0 +1,30 @@
+# Render Blueprint — WASIM HD Studio (TikTok Quality Patcher)
+#
+# How to use: put this file in the ROOT of the GitHub repo, next to
+# index.html and the assets/ folder, then in Render choose
+# New -> Blueprint (or New -> Static Site) and connect that repo.
+# Render reads this file and creates the static site automatically.
+#
+# The site is 100% static: no build step, no server code. Everything
+# (including the ~31 MB ffmpeg engine under assets/) is served as-is.
+#
+# Repo file list (GitHub web upload caps files at 25 MiB, so the
+# 32,129,114-byte ffmpeg-core.wasm travels as two part files; the
+# page reassembles them in the browser when the single file is absent):
+#   index.html
+#   render.yaml
+#   assets/ffmpeg.js
+#   assets/ffmpeg-core.js
+#   assets/814.ffmpeg.js
+#   assets/ffmpeg-core.wasm.part1   (16,064,557 bytes)
+#   assets/ffmpeg-core.wasm.part2   (16,064,557 bytes)
+# Do NOT upload the single assets/ffmpeg-core.wasm through the web UI
+# (it is over the limit) and do NOT use Git LFS for it (Render static
+# sites would serve the LFS pointer text, not the binary).
+
+services:
+  - type: web
+    name: wasim-hd-studio
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .

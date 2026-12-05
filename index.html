@@ -1,0 +1,2760 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>WASIM HD Studio — TikTok Quality Booster by WASIM 360</title>
+<meta name="description" content="WASIM HD Studio — মোঃ ওয়াসিম (WASIM 360)-এর ফ্রি TikTok Quality Booster. আপলোডের আগে ভিডিওতে silent-tail প্যাচ লাগাও, যাতে TikTok কম কমপ্রেস করে। সব প্রসেসিং তোমার ব্রাউজারেই হয়।" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<!-- Fonts are the only external request, and they are decoration only:
+     if they fail, the page falls back to system fonts and everything —
+     including the patch engine — still works. The engine itself is
+     fully self-hosted under assets/ (see the end of <body>), so the
+     site runs unchanged from any static host, e.g. Render. -->
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
+<script>
+  /* Set the starting theme before first paint: follow the system setting;
+     the header toggle can then override it for this visit. */
+  document.documentElement.setAttribute("data-theme",
+    window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+</script>
+<style>
+  :root{
+    --bg:#f6f6f3; --bg2:#eceee9; --panel:#ffffff; --panel2:#f0f1ec;
+    --ink:#10151a; --ink2:#3d4750; --muted:#68727c;
+    --line:#dde1d8; --line2:#c9cfc4;
+    --red:#fe2c55; --red-dark:#d91e42; --cyan:#0899a5; --cyan-soft:#e2f4f4;
+    --ok:#0e8a4d; --warn-bg:#fff6e0; --warn-line:#ecd28a; --warn-ink:#6b5310;
+    --err-bg:#fdeef1; --err-ink:#8f1230;
+    --shadow:0 18px 44px rgba(16,21,26,.10);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b0e11; --bg2:#0e1216; --panel:#141a1f; --panel2:#1a2129;
+      --ink:#f2f4f1; --ink2:#c3ccd2; --muted:#8d99a2;
+      --line:#26303a; --line2:#34414e;
+      --cyan-soft:#10333a;
+      --ok:#3ecf83; --warn-bg:#2b2410; --warn-line:#5c4d1c; --warn-ink:#f0d48a;
+      --err-bg:#33121d; --err-ink:#ff9db4;
+      --shadow:0 18px 44px rgba(0,0,0,.45);
+    }
+  }
+  /* Explicit choice from the Dark Mode toggle — wins over the system setting */
+  html[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#0b0e11; --bg2:#0e1216; --panel:#141a1f; --panel2:#1a2129;
+    --ink:#f2f4f1; --ink2:#c3ccd2; --muted:#8d99a2;
+    --line:#26303a; --line2:#34414e;
+    --cyan-soft:#10333a;
+    --ok:#3ecf83; --warn-bg:#2b2410; --warn-line:#5c4d1c; --warn-ink:#f0d48a;
+    --err-bg:#33121d; --err-ink:#ff9db4;
+    --shadow:0 18px 44px rgba(0,0,0,.45);
+  }
+  html[data-theme="light"]{
+    color-scheme:light;
+    --bg:#f6f6f3; --bg2:#eceee9; --panel:#ffffff; --panel2:#f0f1ec;
+    --ink:#10151a; --ink2:#3d4750; --muted:#68727c;
+    --line:#dde1d8; --line2:#c9cfc4;
+    --cyan-soft:#e2f4f4;
+    --ok:#0e8a4d; --warn-bg:#fff6e0; --warn-line:#ecd28a; --warn-ink:#6b5310;
+    --err-bg:#fdeef1; --err-ink:#8f1230;
+    --shadow:0 18px 44px rgba(16,21,26,.10);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  .en{font-family:"Sora","Hind Siliguri",sans-serif}
+  a{color:inherit}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  :focus-visible{outline:3px solid var(--cyan); outline-offset:2px; border-radius:6px}
+
+  /* ---------- header ---------- */
+  header.site{
+    position:sticky; top:0; z-index:30;
+    background:color-mix(in srgb, var(--bg) 96%, transparent);
+    border-bottom:1px solid var(--line);
+  }
+  .head-in{
+    max-width:1060px; margin:0 auto; padding:10px 18px;
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  }
+  .brand{display:flex; align-items:center; gap:11px; text-decoration:none; min-height:44px}
+  .brand-mark{
+    width:42px; height:42px; border-radius:11px; flex:none;
+    background:var(--ink); color:var(--bg);
+    display:grid; place-items:center;
+    font-family:"Sora",sans-serif; font-weight:800; font-size:19px; letter-spacing:.02em;
+    position:relative; overflow:hidden;
+  }
+  .brand-mark::after{content:""; position:absolute; left:0; right:0; bottom:0; height:5px; background:var(--red)}
+  .brand-name{font-family:"Sora",sans-serif; font-weight:800; font-size:19px; line-height:1.15; letter-spacing:.01em}
+  .brand-name em{font-style:normal; color:var(--red)}
+  .brand-sub{font-size:12.5px; color:var(--muted); line-height:1.2}
+  .head-actions{margin-left:auto; display:flex; gap:9px; flex-wrap:wrap}
+  .soc{
+    display:inline-flex; align-items:center; gap:8px; text-decoration:none;
+    font-weight:600; font-size:15px; padding:8px 14px; border-radius:999px;
+    border:1.5px solid var(--line2); background:var(--panel); min-height:40px;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .soc:hover{transform:translateY(-1px)}
+  .soc svg{width:19px; height:19px; flex:none}
+  .soc.yt:hover{border-color:var(--red)}
+  .soc.fb:hover{border-color:#1877f2}
+  .soc .handle{color:var(--muted); font-weight:500; font-size:13.5px}
+
+  .theme-btn{
+    display:inline-flex; align-items:center; justify-content:center; flex:none;
+    width:44px; height:44px; min-height:44px; padding:0; border-radius:999px; cursor:pointer;
+    border:1.5px solid var(--line2); background:var(--panel); color:var(--ink);
+    transition:border-color .15s ease, transform .15s ease, background .15s ease;
+  }
+  .theme-btn:hover{transform:translateY(-1px); border-color:var(--cyan)}
+  .theme-btn svg{width:21px; height:21px}
+  .theme-btn .icon-sun{display:none}
+  html[data-theme="dark"] .theme-btn .icon-sun{display:block}
+  html[data-theme="dark"] .theme-btn .icon-moon{display:none}
+
+  main{max-width:1060px; margin:0 auto; padding:0 18px 70px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:44px 0 8px; text-align:left}
+  .hero h1{
+    font-family:"Sora","Hind Siliguri",sans-serif; font-weight:800;
+    font-size:clamp(30px,6vw,52px); line-height:1.14; margin:0 0 6px; letter-spacing:-.01em;
+  }
+  .hero h1 .hd{color:var(--red)}
+  .tagline{font-size:clamp(18px,3.4vw,23px); font-weight:600; color:var(--ink2); margin:0 0 4px}
+  .owner-line{color:var(--muted); margin:0 0 18px; font-size:16px}
+  .owner-line strong{color:var(--ink)}
+  .hero p.lead{max-width:720px; color:var(--ink2); margin:0 0 22px; font-size:17.5px}
+  .chips{display:flex; flex-wrap:wrap; gap:9px; margin:0 0 8px; padding:0; list-style:none}
+  .chips li{
+    display:inline-flex; align-items:center; gap:7px;
+    background:var(--panel); border:1px solid var(--line); border-radius:999px;
+    padding:6px 13px; font-size:14.5px; font-weight:600;
+  }
+  .chips .dot{width:8px; height:8px; border-radius:50%; background:var(--ok); flex:none}
+  .chips .dot.red{background:var(--red)} .chips .dot.cyan{background:var(--cyan)}
+
+  /* ---------- patcher card ---------- */
+  .patcher{
+    margin-top:26px; background:var(--panel); border:1px solid var(--line);
+    border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden;
+  }
+  .patcher-head{
+    padding:20px 24px 0; display:flex; align-items:baseline; gap:12px; flex-wrap:wrap;
+  }
+  .patcher-head h2{margin:0; font-size:23px; font-weight:700}
+  .patcher-head span{color:var(--muted); font-size:15px}
+  .patcher-body{padding:18px 24px 26px}
+
+  .drop{
+    border:2px dashed var(--line2); border-radius:14px; background:var(--panel2);
+    padding:34px 20px; text-align:center; cursor:pointer;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .drop:hover,.drop.drag{border-color:var(--red); background:var(--cyan-soft)}
+  .drop .big{font-size:19px; font-weight:700; margin:10px 0 2px}
+  .drop .small{color:var(--muted); font-size:14.5px}
+  .drop svg{width:42px; height:42px; color:var(--red)}
+  .drop input{display:none}
+
+  .filebar{display:none; gap:16px; margin-top:4px; flex-wrap:wrap}
+  .filebar.show{display:flex}
+  .filebar video{
+    width:172px; max-width:44vw; aspect-ratio:9/16; object-fit:cover;
+    background:#000; border-radius:12px; border:1px solid var(--line);
+  }
+  .filemeta{flex:1; min-width:230px}
+  .filemeta .fname{font-weight:700; font-size:17px; word-break:break-all; margin:2px 0 8px}
+  .specs{display:grid; grid-template-columns:repeat(auto-fit,minmax(108px,1fr)); gap:9px}
+  .spec{background:var(--panel2); border:1px solid var(--line); border-radius:11px; padding:8px 11px}
+  .spec b{display:block; font-family:"Sora",sans-serif; font-size:16px; line-height:1.3}
+  .spec span{font-size:13px; color:var(--muted)}
+  .change-btn{
+    margin-top:12px; background:none; border:1.5px solid var(--line2); border-radius:999px;
+    padding:7px 15px; font:inherit; font-weight:600; font-size:15px; cursor:pointer; color:var(--ink);
+  }
+  .change-btn:hover{border-color:var(--red)}
+
+  .opts{margin-top:22px; border-top:1px solid var(--line); padding-top:20px}
+  .opts-head{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+  .opts-head h3{margin:0; font-size:19px; font-weight:700}
+  .opts-head .method{color:var(--muted); font-size:15px}
+  .opts-head .method strong{color:var(--ink2)}
+  .reencode-row{
+    display:flex; gap:12px; align-items:flex-start; cursor:pointer;
+    border:1.5px solid var(--line2); border-radius:13px; padding:12px 14px; background:var(--panel);
+  }
+  .reencode-row input{width:22px; height:22px; flex:none; margin:3px 0 0; accent-color:var(--red); cursor:pointer}
+  .reencode-row b{display:block; font-size:16.5px; line-height:1.35}
+  .reencode-row span{display:block; font-size:13.5px; color:var(--muted); line-height:1.45}
+  .reencode-note{margin:10px 2px 0; font-size:14.5px; color:var(--muted)}
+  .field{margin-top:16px}
+  .field label{display:block; font-weight:700; font-size:16px; margin-bottom:6px}
+  .field select{
+    width:100%; font:inherit; font-size:16.5px; color:var(--ink);
+    background:var(--panel2); border:1.5px solid var(--line2); border-radius:12px;
+    padding:11px 13px; min-height:50px; cursor:pointer;
+  }
+  .field.off{opacity:.45}
+  .field select:disabled{cursor:not-allowed}
+  details.adv{margin-top:18px; border:1.5px solid var(--line2); border-radius:13px; padding:2px 16px 6px}
+  details.adv summary{cursor:pointer; font-weight:700; font-size:16px; padding:12px 0; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:10px; min-height:44px}
+  details.adv summary::-webkit-details-marker{display:none}
+  details.adv summary::after{content:"+"; font-family:"Sora",sans-serif; color:var(--red); font-size:20px; font-weight:800}
+  details.adv[open ] summary::after{content:"–"}
+  details.adv .field{margin-top:4px; margin-bottom:12px}
+  .opts-foot{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-top:16px}
+  .opts-foot span{color:var(--muted); font-size:14.5px}
+  .reset-link{background:none; border:0; font:inherit; font-size:15px; font-weight:600; color:var(--ink2); text-decoration:underline; cursor:pointer; padding:8px 4px; min-height:40px}
+  .reset-link:hover{color:var(--red)}
+
+  .warn{
+    display:none; margin-top:16px; background:var(--warn-bg); border:1px solid var(--warn-line);
+    color:var(--warn-ink); border-radius:12px; padding:11px 15px; font-size:15px;
+  }
+  .warn.show{display:block}
+
+  .patch-btn{
+    margin-top:22px; width:100%; border:0; cursor:pointer; border-radius:14px;
+    background:var(--red); color:#fff; font:inherit; font-weight:700; font-size:19px;
+    padding:15px 20px; min-height:56px; transition:background .15s ease, opacity .15s ease;
+  }
+  .patch-btn:hover:not(:disabled){background:var(--red-dark)}
+  .patch-btn:disabled{opacity:.45; cursor:not-allowed}
+
+  .progress-wrap{display:none; margin-top:22px}
+  .progress-wrap.show{display:block}
+  .pbar{height:12px; border-radius:99px; background:var(--panel2); border:1px solid var(--line); overflow:hidden}
+  .pbar i{display:block; height:100%; width:0%; background:var(--red); border-radius:99px; transition:width .25s ease}
+  .pstatus{margin-top:9px; font-size:15px; color:var(--ink2); display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap}
+  .steps{list-style:none; margin:14px 0 0; padding:0; display:grid; gap:6px}
+  .steps li{display:flex; gap:10px; align-items:center; color:var(--muted); font-size:15px}
+  .steps li .st{
+    width:22px; height:22px; border-radius:50%; flex:none; display:grid; place-items:center;
+    border:1.5px solid var(--line2); font-size:12px; font-family:"Sora",sans-serif; font-weight:700;
+  }
+  .steps li.doing{color:var(--ink); font-weight:600}
+  .steps li.doing .st{border-color:var(--red); color:var(--red)}
+  .steps li.done{color:var(--ink2)}
+  .steps li.done .st{background:var(--ok); border-color:var(--ok); color:#fff}
+
+  .result{display:none; margin-top:22px; border:1.5px solid var(--ok); border-radius:14px; padding:18px; background:var(--panel2)}
+  .result.show{display:block}
+  .result h3{margin:0 0 6px; font-size:19px}
+  .size-compare{margin:2px 0 4px; font-size:16.5px; color:var(--ink2)}
+  .size-compare b{font-family:"Sora",sans-serif; color:var(--ink); font-size:17.5px}
+  .size-compare .sc-arrow{color:var(--red); font-weight:800; padding:0 3px}
+  .result ul{margin:8px 0 14px; padding-left:20px; color:var(--ink2)}
+  .out-preview{
+    display:block; width:100%; max-height:340px; margin:0 0 14px;
+    background:#000; border-radius:12px; border:1px solid var(--line);
+  }
+  .dl-fallback{margin:12px 0 0; font-size:14.5px; color:var(--muted)}
+  .dl-fallback a{color:var(--cyan); font-weight:700}
+  .dl-btn{
+    display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+    background:var(--ok); color:#fff; font-weight:700; font-size:17px;
+    padding:13px 22px; border-radius:12px; min-height:50px;
+  }
+  .dl-btn svg{width:20px; height:20px}
+  .result .again{margin-left:6px; background:none; border:0; font:inherit; font-weight:600; cursor:pointer; color:var(--cyan); padding:10px 8px}
+  .error{
+    display:none; margin-top:18px; background:var(--err-bg); color:var(--err-ink);
+    border-radius:12px; padding:13px 16px; font-size:15.5px;
+  }
+  .error.show{display:block}
+
+  .engine-status{display:flex; align-items:center; gap:9px; margin:18px 2px 0; font-size:15px; color:var(--ink2); flex-wrap:wrap}
+  .es-dot{width:10px; height:10px; border-radius:50%; flex:none; background:var(--muted)}
+  .es-dot.loading{background:#e6a817; animation:esPulse 1.1s ease-in-out infinite}
+  .es-dot.ok{background:var(--ok)}
+  .es-dot.bad{background:var(--red)}
+  @keyframes esPulse{50%{opacity:.35}}
+  .es-retry{
+    background:none; border:1.5px solid var(--line2); border-radius:999px;
+    padding:5px 13px; font:inherit; font-size:14px; font-weight:700; cursor:pointer; color:var(--ink); min-height:36px;
+  }
+  .es-retry:hover{border-color:var(--red)}
+
+  .diag{margin-top:14px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); padding:2px 14px}
+  .diag summary{cursor:pointer; font-weight:600; font-size:14.5px; padding:9px 0; color:var(--ink2)}
+  .diag pre{
+    margin:0 0 12px; max-height:220px; overflow:auto;
+    font-family:ui-monospace,Menlo,Consolas,monospace; font-size:11.5px; line-height:1.5;
+    white-space:pre-wrap; word-break:break-all; color:var(--ink2);
+  }
+
+  /* ---------- sections ---------- */
+  section.block{margin-top:56px}
+  section.block h2{font-size:clamp(23px,4vw,29px); margin:0 0 8px; font-weight:700}
+  section.block .sub{color:var(--ink2); max-width:760px; margin:0 0 20px}
+  .grid3{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:20px}
+  .card .num{
+    width:34px; height:34px; border-radius:10px; background:var(--ink); color:var(--bg);
+    display:grid; place-items:center; font-family:"Sora",sans-serif; font-weight:800; margin-bottom:11px;
+  }
+  .card h3{margin:0 0 5px; font-size:18px}
+  .card p{margin:0; color:var(--ink2); font-size:15.5px}
+
+  .tail-viz{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:22px; margin-top:14px}
+  .wave{display:flex; align-items:flex-end; gap:3px; height:74px; margin:14px 0 6px; overflow:hidden}
+  .wave i{flex:1; background:var(--cyan); border-radius:3px 3px 0 0; min-width:4px}
+  .wave i.tail{background:var(--red)}
+  .wave-labels{display:flex; justify-content:space-between; font-size:13.5px; color:var(--muted); flex-wrap:wrap; gap:6px}
+  .wave-labels .r{color:var(--red); font-weight:700}
+
+  .settings{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px}
+  .setting{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:15px 16px}
+  .setting b{display:block; font-family:"Sora",sans-serif; font-size:19px}
+  .setting span{color:var(--muted); font-size:14px}
+
+  details.faq{
+    background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:4px 18px; margin-bottom:10px;
+  }
+  details.faq summary{cursor:pointer; font-weight:700; font-size:16.5px; padding:12px 0; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:10px}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+"; font-family:"Sora",sans-serif; color:var(--red); font-size:21px; font-weight:800}
+  details.faq[open ] summary::after{content:"–"}
+  details.faq p{margin:0 0 14px; color:var(--ink2); font-size:15.5px}
+
+  /* ---------- footer ---------- */
+  footer.site{border-top:1px solid var(--line); background:var(--bg2); margin-top:70px}
+  .foot-in{max-width:1060px; margin:0 auto; padding:34px 18px 40px}
+  .foot-brand{font-family:"Sora",sans-serif; font-weight:800; font-size:22px}
+  .foot-brand em{font-style:normal; color:var(--red)}
+  .foot-in p{color:var(--ink2); margin:6px 0 16px; max-width:640px}
+  .foot-soc{display:flex; gap:9px; flex-wrap:wrap; margin-bottom:18px}
+  .foot-note{font-size:14px; color:var(--muted); border-top:1px solid var(--line); padding-top:15px}
+
+  @media (max-width:560px){
+    body{font-size:16.5px}
+    main{padding:0 14px 56px}
+    header.site{padding-top:env(safe-area-inset-top,0px)}
+    .head-in{padding:9px 14px; gap:10px}
+    .brand{gap:9px}
+    .brand-mark{width:38px; height:38px; font-size:17px; border-radius:10px}
+    .brand-name{font-size:17px}
+    .brand-sub{font-size:11.5px}
+    .head-actions{margin-left:auto; gap:7px; flex-wrap:nowrap}
+    .soc{padding:7px 11px; font-size:14px; min-height:40px}
+    .soc .handle{display:none}
+    .theme-btn{width:40px; height:40px; min-height:40px}
+    .hero{padding-top:28px}
+    .hero p.lead{font-size:16.5px}
+    .chips{gap:7px}
+    .chips li{font-size:13.5px; padding:5px 11px}
+    .patcher{margin-top:20px; border-radius:15px}
+    .patcher-body{padding:16px 15px 22px}
+    .patcher-head{padding:16px 15px 0}
+    .patcher-head h2{font-size:21px}
+    .drop{padding:28px 14px}
+    .drop .big{font-size:17.5px}
+    .filebar{flex-direction:column}
+    .filebar video{width:150px; max-width:60vw}
+    .filemeta{min-width:0; width:100%}
+    .patch-btn{font-size:17.5px; padding:14px 16px}
+    section.block{margin-top:44px}
+    .grid3{grid-template-columns:1fr}
+    .settings{grid-template-columns:repeat(2,1fr)}
+    .tail-viz{padding:17px 15px}
+    .foot-in{padding:28px 14px 34px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+    .es-dot.loading{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="head-in">
+    <a class="brand" href="#top" aria-label="WASIM HD Studio — হোম">
+      <span class="brand-mark" aria-hidden="true">W</span>
+      <span>
+        <span class="brand-name">WASIM <em>HD</em> Studio</span><br />
+        <span class="brand-sub">by মোঃ ওয়াসিম · WASIM 360</span>
+      </span>
+    </a>
+    <nav class="head-actions" aria-label="WASIM 360 চ্যানেল ও পেজ">
+      <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="Dark Mode চালু করো" title="Dark Mode অন / অফ">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="soc yt" href="https://www.youtube.com/@wasim-360" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="#ff0033" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2ZM9.8 15.5v-7l6 3.5-6 3.5Z"/></svg>
+        YouTube <span class="handle">@wasim-360</span>
+      </a>
+      <a class="soc fb" href="https://www.facebook.com/wasim360.s" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="#1877f2" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12Z"/></svg>
+        Facebook <span class="handle">@wasim360.s</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <h1>WASIM <span class="hd">HD</span> Studio</h1>
+    <p class="tagline">TikTok Quality Booster by WASIM 360</p>
+    <p class="owner-line">তৈরি করেছেন <strong>মোঃ ওয়াসিম</strong> · YouTube চ্যানেল <strong>WASIM 360</strong>-এর অফিসিয়াল টুল</p>
+    <p class="lead">TikTok-এ আপলোড করলেই ভিডিও ঝাপসা হয়ে যায়? পোস্ট করার আগে এখানে ভিডিওটা প্যাচ করে নাও — ভিডিওর এনকোডিং না বদলেই শেষে একটা ছোট্ট <strong>silent-tail</strong> আর একটা বাড়তি অডিও ট্র্যাক জুড়ে দেওয়া হয়, যাতে TikTok ভিডিওটাকে হালকা হাতে প্রসেস করে আর কোয়ালিটি বেশি ধরে থাকে।</p>
+    <ul class="chips">
+      <li><span class="dot"></span> ১০০% ফ্রি · আনলিমিটেড</li>
+      <li><span class="dot cyan"></span> ভিডিও সার্ভারে যায় না — ব্রাউজারেই প্রসেস</li>
+      <li><span class="dot red"></span> কোনো ওয়াটারমার্ক নেই</li>
+      <li><span class="dot"></span> অ্যাকাউন্ট / সাইন-আপ লাগে না</li>
+    </ul>
+  </div>
+
+  <!-- PATCHER -->
+  <div class="patcher" id="patcher">
+    <div class="patcher-head">
+      <h2>ভিডিও প্যাচ করো</h2>
+      <span>MP4 / MOV · সর্বোচ্চ 60 fps · SDR ভিডিও</span>
+    </div>
+    <div class="patcher-body">
+
+      <div class="drop" id="drop" role="button" tabindex="0" aria-label="ভিডিও ফাইল বেছে নাও">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+        <p class="big">ভিডিওটা এখানে ছেড়ে দাও, অথবা ক্লিক করে বেছে নাও</p>
+        <p class="small">ফাইল তোমার ডিভাইসেই থাকে — কোথাও আপলোড হয় না</p>
+        <input type="file" id="fileInput" accept="video/mp4,video/quicktime,.mp4,.mov" />
+      </div>
+
+      <div class="filebar" id="filebar">
+        <video id="preview" controls playsinline preload="metadata"></video>
+        <div class="filemeta">
+          <p class="fname" id="fname">—</p>
+          <div class="specs">
+            <div class="spec"><b id="specRes">—</b><span>রেজোলিউশন</span></div>
+            <div class="spec"><b id="specDur">—</b><span>দৈর্ঘ্য</span></div>
+            <div class="spec"><b id="specSize">—</b><span>ফাইল সাইজ</span></div>
+            <div class="spec"><b id="specType">—</b><span>ফরম্যাট</span></div>
+          </div>
+          <button class="change-btn" id="changeBtn" type="button">অন্য ভিডিও বেছে নাও</button>
+        </div>
+      </div>
+
+      <div class="opts" id="opts" hidden>
+        <div class="opts-head">
+          <h3>Output settings</h3>
+          <span class="method">Method: <strong>Silent-tail (default)</strong></span>
+        </div>
+
+        <label class="reencode-row" for="reencodeChk">
+          <input type="checkbox" id="reencodeChk" />
+          <span>
+            <b>Re-encode before patching</b>
+            <span>প্যাচ লাগানোর আগে ভিডিওটা নিচের Resolution / Frame rate সেটিংসে এনকোড করা হবে</span>
+          </span>
+        </label>
+        <p class="reencode-note" id="reencodeNote" hidden>রি-এনকোড বন্ধ আছে — ভিডিও স্ট্রিম হুবহু কপি হবে, তাই Resolution ও Frame rate প্রযোজ্য হবে না। শুধু silent-tail প্যাচ লাগবে (সবচেয়ে দ্রুত)।</p>
+
+        <div class="field" id="fieldRes">
+          <label for="resSel">Resolution</label>
+          <select id="resSel">
+            <option value="original">Keep original</option>
+            <option value="2160" selected>Max 4K (2160p)</option>
+            <option value="1440">Max 1440p</option>
+            <option value="1080">Max 1080p</option>
+            <option value="720">Max 720p</option>
+          </select>
+        </div>
+
+        <div class="field" id="fieldFps">
+          <label for="fpsSel">Frame rate</label>
+          <select id="fpsSel">
+            <option value="keep">Keep original</option>
+            <option value="60" selected>Up to 60 fps (source)</option>
+            <option value="30">Up to 30 fps</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="audioSel">Audio</label>
+          <select id="audioSel">
+            <option value="320" selected>AAC 320 kbps</option>
+            <option value="256">AAC 256 kbps</option>
+            <option value="192">AAC 192 kbps</option>
+            <option value="128">AAC 128 kbps</option>
+          </select>
+        </div>
+
+        <details class="adv">
+          <summary>Advanced settings</summary>
+          <div class="field">
+            <label for="tailSel">Silent-tail দৈর্ঘ্য</label>
+            <select id="tailSel">
+              <option value="0.35" selected>0.35 সেকেন্ড (default)</option>
+              <option value="0.5">0.5 সেকেন্ড</option>
+              <option value="1">1 সেকেন্ড</option>
+            </select>
+          </div>
+          <div class="field" id="fieldCrf">
+            <label for="crfSel">এনকোড কোয়ালিটি (রি-এনকোড চালু থাকলে)</label>
+            <select id="crfSel">
+              <option value="16" selected>সর্বোচ্চ — CRF 16 (ধীর, বড় ফাইল)</option>
+              <option value="20">ভারসাম্য — CRF 20</option>
+              <option value="24">দ্রুত — CRF 24 (ছোট ফাইল)</option>
+            </select>
+          </div>
+        </details>
+
+        <div class="opts-foot">
+          <span>সেটিংস এই পেজে থাকা পর্যন্ত পরের প্যাচেও থাকবে।</span>
+          <button class="reset-link" id="resetBtn" type="button">Reset to default</button>
+        </div>
+      </div>
+
+      <div class="warn" id="sizeWarn"></div>
+      <div class="warn" id="engineWarn"></div>
+
+      <p class="engine-status" id="engineStatus" role="status">
+        <span class="es-dot" id="esDot"></span>
+        <span id="esText">ডিফল্ট প্যাচ (দ্রুত re-wrap) ইঞ্জিন ছাড়াই সাথে সাথে হয় — কোনো ডাউনলোড লাগে না। প্রসেসিং ইঞ্জিন (~31 MB) লাগে শুধু Re-encode চালু করলে, বা কোনো ফাইলে দ্রুত পদ্ধতি না চললে — তখন Patch চাপার আগেই সতর্ক করা হয়।</span>
+        <button class="es-retry" id="engineRetry" type="button" hidden>আবার চেষ্টা করো</button>
+      </p>
+
+      <button class="patch-btn" id="patchBtn" type="button" disabled>আগে একটা ভিডিও বেছে নাও</button>
+
+      <div class="progress-wrap" id="progressWrap" aria-live="polite">
+        <div class="pbar"><i id="pFill"></i></div>
+        <div class="pstatus"><span id="pText">প্রস্তুত হচ্ছে…</span><span id="pPct"></span></div>
+        <ul class="steps">
+          <li id="st1"><span class="st">1</span> <span id="st1Text">দ্রুত re-wrap (ইঞ্জিন ছাড়া) — না হলে প্রসেসিং ইঞ্জিন লোড</span></li>
+          <li id="st2"><span class="st">2</span> <span id="st2Text">Silent-tail (+0.35s) ও দ্বিতীয় অডিও ট্র্যাক যোগ হচ্ছে</span></li>
+          <li id="st3"><span class="st">3</span> <span id="st3Text">Patched MP4 তৈরি — ডাউনলোডের জন্য রেডি</span></li>
+        </ul>
+      </div>
+
+      <div class="result" id="result">
+        <h3>✅ প্যাচ হয়ে গেছে!</h3>
+        <p class="size-compare">Original <b id="sizeOrig">—</b> <span class="sc-arrow" aria-hidden="true">→</span> Patched <b id="sizeNew">—</b></p>
+        <ul id="resultList"></ul>
+        <video id="outPreview" class="out-preview" controls playsinline preload="metadata"></video>
+        <a class="dl-btn" id="dlBtn" href="#" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0 4-4m-4 4-4-4"/><path d="M4 20h16"/></svg>
+          Patched ভিডিও ডাউনলোড করো
+        </a>
+        <button class="again" id="againBtn" type="button">আরেকটা ভিডিও প্যাচ করো</button>
+        <p class="dl-fallback">ডাউনলোড বাটনে কাজ না হলে (অ্যাপের ভেতরের ব্রাউজারে মাঝে মাঝে আটকায়): উপরের প্রিভিউ ভিডিওটা <strong>চেপে ধরে (long-press)</strong> “Download video / ভিডিও ডাউনলোড” বেছে নাও, অথবা <a id="openBtn" href="#" target="_blank" rel="noopener">ভিডিওটা নতুন ট্যাবে খুলে</a> সেখান থেকে সেভ করো।</p>
+        <p style="margin:12px 0 0;color:var(--muted);font-size:14.5px">এবার এই ফাইলটাই TikTok-এ আপলোড করো। অরিজিনাল ফাইলটা ব্যাকআপ হিসেবে রেখে দাও।</p>
+      </div>
+
+      <div class="error" id="errorBox" role="alert"></div>
+
+      <details class="diag" id="diagBox" hidden>
+        <summary>কারিগরি লগ — সমস্যা হলে এই লেখাগুলো দেখে কারণ বোঝা যাবে</summary>
+        <pre id="diagLog"></pre>
+      </details>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section class="block" id="how">
+    <h2>কীভাবে কাজ করে</h2>
+    <p class="sub">তিনটা সহজ ধাপ। পুরো কাজটা তোমার ব্রাউজারের ভেতরেই হয় — ভিডিও ফাইল বা ফাইলের নাম কোনোটাই কোনো সার্ভারে পাঠানো হয় না।</p>
+    <div class="grid3">
+      <div class="card">
+        <div class="num">1</div>
+        <h3>ভিডিও বেছে নাও</h3>
+        <p>CapCut / Premiere / ফোন থেকে এক্সপোর্ট করা MP4 বা MOV ফাইলটা দাও। সেরা রেজাল্টের জন্য এক্সপোর্ট সেটিংস: 1080p, H.264, AAC অডিও।</p>
+      </div>
+      <div class="card">
+        <div class="num">2</div>
+        <h3>প্যাচ লাগাও</h3>
+        <p>“Start Patching” চাপলেই ভিডিওর ছবির অংশ একদম না বদলে শুধু অডিওর শেষে 0.35 সেকেন্ড নীরবতা আর একটা দ্বিতীয় অডিও ট্র্যাক জুড়ে দেওয়া হয়।</p>
+      </div>
+      <div class="card">
+        <div class="num">3</div>
+        <h3>TikTok-এ পোস্ট করো</h3>
+        <p>Patched MP4-টা ডাউনলোড করে সেটাই TikTok-এ আপলোড করো। এই গঠনের কারণে TikTok-এর প্রসেসিং পাইপলাইন ভিডিওটাকে তুলনামূলক কম কমপ্রেস করে।</p>
+      </div>
+    </div>
+
+    <div class="tail-viz" aria-hidden="true">
+      <strong>Silent-tail পদ্ধতিটা দেখতে যেমন:</strong>
+      <div class="wave" id="wave"></div>
+      <div class="wave-labels">
+        <span>তোমার আসল অডিও (হুবহু থাকে)</span>
+        <span class="r">+ 0.35s নীরব tail →</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPORT SETTINGS -->
+  <section class="block">
+    <h2>সেরা রেজাল্টের এক্সপোর্ট সেটিংস</h2>
+    <p class="sub">এডিটর থেকে এক্সপোর্ট করার সময় এই সেটিংস রাখলে প্যাচের রেজাল্ট সবচেয়ে ভালো হয়।</p>
+    <div class="settings">
+      <div class="setting"><b>1080 × 1920</b><span>রেজোলিউশন (9:16 vertical)</span></div>
+      <div class="setting"><b>H.264</b><span>ভিডিও কোডেক</span></div>
+      <div class="setting"><b>AAC</b><span>অডিও কোডেক</span></div>
+      <div class="setting"><b>30 / 60 fps</b><span>ফ্রেম রেট — 60-এর বেশি নয়</span></div>
+      <div class="setting"><b>SDR</b><span>HDR ভিডিওতে পদ্ধতিটা কাজ করে না</span></div>
+      <div class="setting"><b>High bitrate</b><span>এক্সপোর্টে সর্বোচ্চ quality রাখো</span></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block">
+    <h2>সাধারণ প্রশ্ন</h2>
+    <p class="sub">সৎ উত্তর — এই টুল কী পারে আর কী পারে না।</p>
+
+    <details class="faq">
+      <summary>এটা কি সত্যিই ভিডিওর কোয়ালিটি বাড়ায়?</summary>
+      <p>না — কোনো টুলই হারানো ডিটেইল ফিরিয়ে আনতে পারে না। এই প্যাচটা শুধু TikTok-এর আপলোড প্রসেসিংকে প্রভাবিত করে, যাতে প্ল্যাটফর্ম তোমার ভিডিওটা কম কমপ্রেস করে। সোর্স ভিডিও যত ভালো হবে, রেজাল্ট তত ভালো হবে।</p>
+    </details>
+    <details class="faq">
+      <summary>4K প্লেব্যাক কি গ্যারান্টিড?</summary>
+      <p>না। 4K প্লেব্যাক সম্পূর্ণ TikTok-এর হাতে — অনেক এডিটর 4K পেয়েছে বলে জানিয়েছে, কিন্তু TikTok যেকোনো সময় তাদের প্রসেসিং বদলে ফেলতে পারে। আর সোর্স 1080p হলে 4K সিলেক্ট করলেও ভিডিও 1080p-ই থাকবে, আপস্কেল হয় না।</p>
+    </details>
+    <details class="faq">
+      <summary>আমার ভিডিও কি কোথাও আপলোড হয়?</summary>
+      <p>না। পুরো প্রসেসিং তোমার ব্রাউজারেই চলে (নিজস্ব re-wrap পদ্ধতিতে, প্রয়োজনে FFmpeg WebAssembly দিয়ে)। পেজটা বন্ধ করলেই সব মুছে যায় — কোনো অ্যাকাউন্ট, ট্র্যাকিং বা সার্ভার-আপলোড নেই।</p>
+    </details>
+    <details class="faq">
+      <summary>HDR ভিডিও দিলে কী হবে?</summary>
+      <p>পদ্ধতিটা SDR ভিডিওর জন্য। HDR ফাইল দিলে রেজাল্ট অনিশ্চিত — আগে এডিটর থেকে SDR-তে এক্সপোর্ট করে তারপর প্যাচ করো।</p>
+    </details>
+    <details class="faq">
+      <summary>বড় ভিডিও প্যাচ করতে কতক্ষণ লাগবে?</summary>
+      <p>ডিফল্ট প্যাচটা এখন ব্রাউজারের ভেতরেই কনটেইনার re-wrap — কোনো ইঞ্জিন ডাউনলোড বা রি-এনকোড ছাড়াই সাথে সাথে হয়ে যায়। fragmented (স্ট্রিমিং) MP4-ও এই পদ্ধতিতেই হয়, অডিও না থাকা ভিডিওতেও হয়, আর ফাইল যত বড়ই হোক পুরোটা মেমোরিতে কপি হয় না বলে বড় ফাইলেও সেকেন্ডেই শেষ হয়। FFmpeg ইঞ্জিন লাগে শুধু “Re-encode before patching” চালু করলে, বা বিরল কোনো ফাইলে দ্রুত পদ্ধতি না চললে (তখন আগেই সতর্ক করা হয়): প্রথমবার ~31 MB ডাউনলোড হয়, তবে ইঞ্জিনটা ব্রাউজারে সেভ থাকে বলে পরের বার আর নামাতে হয় না। রি-এনকোডে সময়ও বেশি লাগে। শুধু রি-এনকোড মোডটা ব্রাউজারের মেমোরিতে হয় বলে খুব বড় ফাইলে (300 MB+) সেটা ফোনে ধীর হতে পারে বা ব্যর্থ হতে পারে — সেক্ষেত্রে কম্পিউটারের ব্রাউজারে চেষ্টা করো।</p>
+    </details>
+    <details class="faq">
+      <summary>WASIM 360-এর ভিডিও টিউটোরিয়াল কোথায় পাব?</summary>
+      <p>YouTube-এ <a href="https://www.youtube.com/@wasim-360" target="_blank" rel="noopener" style="color:var(--cyan);font-weight:600">WASIM 360 চ্যানেলে</a> ভিডিও এডিটিং ও কোয়ালিটি টিপসের টিউটোরিয়াল পাবে, আর আপডেট পেতে <a href="https://www.facebook.com/wasim360.s" target="_blank" rel="noopener" style="color:var(--cyan);font-weight:600">Facebook পেজ Wasim 360</a> ফলো করো।</p>
+    </details>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="foot-in">
+    <div class="foot-brand">WASIM <em>HD</em> Studio</div>
+    <p>TikTok Quality Booster by WASIM 360 — তৈরি ও পরিচালনায় <strong>মোঃ ওয়াসিম</strong>। নতুন টিউটোরিয়াল ও টিপসের জন্য চ্যানেল আর পেজে যুক্ত থাকো।</p>
+    <div class="foot-soc">
+      <a class="soc yt" href="https://www.youtube.com/@wasim-360" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="#ff0033" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2ZM9.8 15.5v-7l6 3.5-6 3.5Z"/></svg>
+        YouTube — WASIM 360 <span class="handle">@wasim-360</span>
+      </a>
+      <a class="soc fb" href="https://www.facebook.com/wasim360.s" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="#1877f2" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12Z"/></svg>
+        Facebook — Wasim 360 <span class="handle">@wasim360.s</span>
+      </a>
+    </div>
+    <div class="foot-note">© WASIM HD Studio · মোঃ ওয়াসিম (WASIM 360)। এই টুল TikTok-এর সাথে অফিসিয়ালি যুক্ত নয়; TikTok একটি স্বতন্ত্র প্ল্যাটফর্মের ট্রেডমার্ক। প্যাচ পদ্ধতিটি পরীক্ষামূলক — প্লেব্যাক কোয়ালিটি শেষ পর্যন্ত TikTok-এর প্রসেসিংয়ের ওপর নির্ভর করে।</div>
+  </div>
+</footer>
+
+<!-- ffmpeg.wasm 0.12 library AND core, all self-hosted under assets/ on
+     purpose: the library spawns its worker (814.ffmpeg.js) relative to
+     its own script URL, and browsers refuse cross-origin worker
+     scripts; the core js/wasm are fetched from this same origin only,
+     so the engine has no external dependency at all and the site works
+     unchanged on any static host (including Render).
+     The script sits at the end of <body> so it never blocks first paint. -->
+<script src="assets/ffmpeg.js"></script>
+<script>
+/* =====================================================================
+   WasimPatchCore — pure-JavaScript MP4/MOV silent-tail patch planner.
+
+   Given a File/Blob it produces the patched MP4 as an array of parts
+   for `new Blob(parts)`. The media bytes are NEVER read into memory:
+   the plan references byte ranges of the source file (Blob slices),
+   so patching a 500 MB file costs about the same RAM and time as a
+   5 MB one — only the file's headers (top-level boxes, the moov box,
+   and moof headers for fragmented files) are parsed. Regular MP4/MOV
+   and fragmented (streaming) MP4 are both supported; fragmented input
+   is flattened into a regular MP4. The patch itself is the OQM
+   silent-tail: ~tailSec of real silent AAC frames appended to the
+   audio track, plus a clone of the audio track as a second track
+   (a source with no audio gets a synthesised silent track + clone).
+   Audio that is NOT AAC-LC (MP3, Opus, AC-3, PCM, HE-AAC, …) is
+   copied sample-for-sample unchanged; the tail then rides on a
+   synthesised silent AAC track added as the second track, and the
+   container duration grows by the tail. planPatch also reports the
+   detected container / video codec / audio codec in `info`.
+
+   planPatch(source, tailSec, onProgress) resolves to
+     { plan: {parts, frames, noAudioSource, mode}, reason: null }
+   or
+     { plan: null, reason: "<code>" }
+   and never rejects. onProgress(frac, phase) is optional; phase is
+   "structure" | "fragments" | "build".
+   ===================================================================== */
+window.WasimPatchCore = (function(){
+  "use strict";
+
+  /* ---------- byte helpers ---------- */
+  function U32(b,o){ return ((b[o]<<24)|(b[o+1]<<16)|(b[o+2]<<8)|b[o+3])>>>0; }
+  function W32(b,o,v){ b[o]=(v>>>24)&255; b[o+1]=(v>>>16)&255; b[o+2]=(v>>>8)&255; b[o+3]=v&255; }
+  function U64(b,o){ return U32(b,o)*4294967296 + U32(b,o+4); }
+  function W64(b,o,v){ W32(b,o,Math.floor(v/4294967296)); W32(b,o+4, v>>>0); }
+  function S32(b,o){ var v=U32(b,o); return v>0x7fffffff ? v-4294967296 : v; }
+  function TYPE(b,o){ return String.fromCharCode(b[o],b[o+1],b[o+2],b[o+3]); }
+
+  function parseBoxes(b, start, end){
+    var out=[], o=start;
+    while (o+8<=end){
+      var size=U32(b,o), hs=8, total;
+      if (size===1){ if (o+16>end) return null; total=U64(b,o+8); hs=16; }
+      else if (size===0){ total=end-o; }
+      else { total=size; }
+      if (total<hs || o+total>end) return null;
+      out.push({type:TYPE(b,o+4), start:o, size:total, header:hs, pStart:o+hs, pEnd:o+total});
+      o+=total;
+    }
+    if (o!==end) return null;
+    return out;
+  }
+  function findBox(list,type){ for (var i=0;i<list.length;i++) if (list[i].type===type) return list[i]; return null; }
+  function makeBox(type, payload){
+    var out=new Uint8Array(8+payload.length);
+    W32(out,0,out.length);
+    out[4]=type.charCodeAt(0); out[5]=type.charCodeAt(1); out[6]=type.charCodeAt(2); out[7]=type.charCodeAt(3);
+    out.set(payload,8);
+    return out;
+  }
+  function assemble(type, childBytesList){
+    var payloadLen=0, i;
+    for (i=0;i<childBytesList.length;i++) payloadLen+=childBytesList[i].length;
+    var out=new Uint8Array(8+payloadLen);
+    W32(out,0,out.length);
+    out[4]=type.charCodeAt(0); out[5]=type.charCodeAt(1); out[6]=type.charCodeAt(2); out[7]=type.charCodeAt(3);
+    var o=8;
+    for (i=0;i<childBytesList.length;i++){ out.set(childBytesList[i],o); o+=childBytesList[i].length; }
+    return out;
+  }
+  /* assemble + report where child #targetIndex landed (offset of its
+     first byte inside the assembled box, header included) */
+  function assembleTracked(type, childBytesList, targetIndex){
+    var bytes=assemble(type, childBytesList), pos=8;
+    for (var i=0;i<targetIndex;i++) pos+=childBytesList[i].length;
+    return { bytes:bytes, targetPos:pos };
+  }
+  function rle(vals){
+    var out=[];
+    for (var i=0;i<vals.length;i++){
+      if (out.length && out[out.length-1][1]===vals[i]) out[out.length-1][0]++;
+      else out.push([1, vals[i]]);
+    }
+    return out;
+  }
+
+  /* One raw AAC-LC silent frame per channel count (payload only, no ADTS) */
+  var SILENT_AAC = { 1:[0x01,0x18,0x20,0x07], 2:[0x21,0x10,0x04,0x60,0x8c,0x1c] };
+
+  /* ---------- buffered range reader over the source Blob ----------
+     Only headers and the moov box are ever read; media bytes are
+     referenced as Blob slices in the output, never copied. */
+  function makeReader(src){
+    var winStart=-1, win=null;
+    function read(start, len){
+      if (len<=0 || start>=src.size) return Promise.resolve(new Uint8Array(0));
+      if (start+len>src.size) len=src.size-start;
+      if (win && start>=winStart && start+len<=winStart+win.length)
+        return Promise.resolve(win.subarray(start-winStart, start-winStart+len));
+      var want=Math.max(len, 262144);
+      var s=start, e=Math.min(src.size, s+want);
+      return src.slice(s,e).arrayBuffer().then(function(ab){
+        win=new Uint8Array(ab); winStart=s;
+        var off=start-winStart;
+        return win.subarray(off, off+len);
+      });
+    }
+    function readExact(start, len){
+      return src.slice(start, start+len).arrayBuffer().then(function(ab){ return new Uint8Array(ab); });
+    }
+    return { read:read, readExact:readExact };
+  }
+
+  /* Walk the top-level boxes by reading only their 16-byte headers. */
+  function walkTop(reader, size, onProgress){
+    var boxes=[], off=0;
+    function step(){
+      if (off+8>size){
+        if (off!==size && size-off>=8) return Promise.resolve(null);
+        return Promise.resolve(boxes);
+      }
+      return reader.read(off,16).then(function(h){
+        if (h.length<8) return null;
+        var sz=U32(h,0), hs=8, total;
+        if (sz===1){ if (h.length<16) return null; total=U64(h,8); hs=16; }
+        else if (sz===0) total=size-off;
+        else total=sz;
+        if (total<hs || off+total>size) return null;
+        boxes.push({type:TYPE(h,4), start:off, size:total, header:hs, pStart:off+hs, pEnd:off+total});
+        off+=total;
+        if (onProgress) onProgress(off/size, "structure");
+        return step();
+      });
+    }
+    return step();
+  }
+
+  function synthFtyp(){
+    var brands=["isom","iso2","avc1","mp41"];
+    var payload=new Uint8Array(8+brands.length*4);
+    payload[0]=0x69; payload[1]=0x73; payload[2]=0x6f; payload[3]=0x6d; /* isom */
+    W32(payload,4,512);
+    brands.forEach(function(b,i){ for (var j=0;j<4;j++) payload[8+i*4+j]=b.charCodeAt(j); });
+    return makeBox("ftyp", payload);
+  }
+
+  /* Parse the fixed structure of one trak inside a moov payload M
+     (box positions in M are payload-relative). Null when malformed. */
+  function parseTrak(M, trak){
+    var kids=parseBoxes(M, trak.pStart, trak.pEnd);
+    if (!kids) return null;
+    var tkhd=findBox(kids,"tkhd"), mdia=findBox(kids,"mdia");
+    if (!tkhd||!mdia) return null;
+    var tkVer=M[tkhd.pStart], trackID, tkhdDur;
+    if (tkVer===0){ trackID=U32(M,tkhd.pStart+12); tkhdDur=U32(M,tkhd.pStart+20); }
+    else if (tkVer===1){ trackID=U32(M,tkhd.pStart+20); tkhdDur=U64(M,tkhd.pStart+28); }
+    else return null;
+    var mdKids=parseBoxes(M, mdia.pStart, mdia.pEnd);
+    if (!mdKids) return null;
+    var mdhd=findBox(mdKids,"mdhd"), hdlr=findBox(mdKids,"hdlr"), minf=findBox(mdKids,"minf");
+    if (!mdhd||!hdlr||!minf) return null;
+    var mdVer=M[mdhd.pStart], mdTs, mdDur;
+    if (mdVer===0){ mdTs=U32(M,mdhd.pStart+12); mdDur=U32(M,mdhd.pStart+16); }
+    else if (mdVer===1){ mdTs=U32(M,mdhd.pStart+20); mdDur=U64(M,mdhd.pStart+24); }
+    else return null;
+    var minfKids=parseBoxes(M, minf.pStart, minf.pEnd);
+    if (!minfKids) return null;
+    var stbl=findBox(minfKids,"stbl");
+    if (!stbl) return null;
+    var stKids=parseBoxes(M, stbl.pStart, stbl.pEnd);
+    if (!stKids) return null;
+    return {
+      box:trak, kids:kids, tkhd:tkhd, trackID:trackID, tkhdDur:tkhdDur, tkVer:tkVer,
+      mdia:mdia, mdKids:mdKids, mdhd:mdhd, mdTs:mdTs, mdDur:mdDur, mdVer:mdVer,
+      handler:TYPE(M, hdlr.pStart+8), minf:minf, minfKids:minfKids,
+      stbl:stbl, stKids:stKids
+    };
+  }
+
+  function stsdEntryType(M, T){
+    var sd=findBox(T.stKids,"stsd");
+    if (!sd) return null;
+    var eStart=sd.pStart+8;
+    if (U32(M,sd.pStart+4)<1 || eStart+8>sd.pEnd) return null;
+    return TYPE(M, eStart+4);
+  }
+
+  /* Human-readable codec labels for the diagnostics the page shows
+     (and the user can read back to us): the detected values, not a
+     guess. */
+  function videoCodecLabel(entryType){
+    var map={ avc1:"H.264 (avc1)", avc3:"H.264 (avc3)",
+              hvc1:"H.265/HEVC (hvc1)", hev1:"H.265/HEVC (hev1)",
+              mp4v:"MPEG-4 Visual (mp4v)", av01:"AV1 (av01)",
+              vp09:"VP9 (vp09)", vp08:"VP8 (vp08)",
+              jpeg:"Motion JPEG (jpeg)", mjpa:"Motion JPEG (mjpa)",
+              mjpb:"Motion JPEG (mjpb)", png:"PNG (png )",
+              "h263":"H.263 (h263)", s263:"H.263 (s263)",
+              encv:"এনক্রিপ্টেড ভিডিও (encv)" };
+    return map[entryType] || ("অন্যান্য (" + entryType + ")");
+  }
+  function audioCodecLabel(entryType, objType){
+    if (entryType==="mp4a"){
+      if (objType===0x40) return "AAC (mp4a)";
+      if (objType===0x6b||objType===0x6c) return "MP3 (mp4a)";
+      if (objType===0x69) return "MPEG-1 Audio (mp4a)";
+      if (objType===0xa5) return "AC-3 (mp4a)";
+      if (objType===0xa6) return "E-AC-3 (mp4a)";
+      if (objType!=null) return "অন্যান্য (mp4a, object 0x" + objType.toString(16) + ")";
+      return "অজানা (mp4a)";
+    }
+    var map={ "Opus":"Opus", ".mp3":"MP3",
+              "ac-3":"AC-3 (Dolby Digital)", "ec-3":"E-AC-3 (Dolby Digital Plus)",
+              sowt:"PCM (sowt)", twos:"PCM (twos)", in24:"PCM 24-bit (in24)",
+              in32:"PCM 32-bit (in32)", fl32:"PCM float (fl32)", fl64:"PCM float (fl64)",
+              lpcm:"PCM (lpcm)", "NONE":"PCM (NONE)", "raw ":"PCM (raw)",
+              ulaw:"μ-law PCM (ulaw)", alaw:"A-law PCM (alaw)",
+              samr:"AMR-NB (samr)", sawb:"AMR-WB (sawb)",
+              "dtsc":"DTS (dtsc)", "dtsh":"DTS-HD (dtsh)",
+              mlpa:"TrueHD (mlpa)", alac:"ALAC (alac)", flac:"FLAC (flac)" };
+    return map[entryType] || ("অন্যান্য (" + entryType + ")");
+  }
+
+  /* Classify one trak's audio. Returns null for a non-audio trak;
+     {bad:"cenc"} for an encrypted track; otherwise
+     {aac:true, rate, chan, codec, entry} when the track is AAC-LC
+     mono/stereo — the only kind silent AAC frames can be appended to
+     directly — or {aac:false, codec, entry} for ANY other audio
+     (MP3, Opus, AC-3, PCM, HE-AAC, 5.1 AAC, …). Non-AAC audio is NOT
+     a failure any more: the sample tables are codec-agnostic, so the
+     planner copies the track's samples unchanged and puts the
+     silent-tail on a newly added silent AAC track instead. */
+  function inspectAudio(M, T){
+    if (T.handler!=="soun") return null;
+    var sd=findBox(T.stKids,"stsd");
+    if (!sd) return {bad:"audio-format"};
+    var eStart=sd.pStart+8;
+    if (U32(M,sd.pStart+4)<1 || eStart+8>sd.pEnd) return {bad:"audio-format"};
+    var entryType=TYPE(M, eStart+4);
+    if (entryType==="enca") return {bad:"cenc"};
+    if (entryType!=="mp4a") return { aac:false, codec:audioCodecLabel(entryType, null), entry:entryType };
+    var entryEnd=eStart+U32(M,eStart);
+    if (entryEnd>sd.pEnd || entryEnd<=eStart) entryEnd=sd.pEnd;
+    /* Locate the esds box among the mp4a entry's children. Version-0
+       entries carry children right after the fixed 28-byte body, but
+       QuickTime (MOV) version-1/2 sound entries insert extra fields —
+       so if the strict child walk finds nothing, fall back to a scan
+       for a plausible esds box anywhere inside the entry. */
+    var esds=null, childPos=eStart+8+28;
+    while (childPos+8<=entryEnd){
+      var cs=U32(M,childPos); if (cs<8||childPos+cs>entryEnd) break;
+      if (TYPE(M,childPos+4)==="esds"){ esds={start:childPos,size:cs}; break; }
+      childPos+=cs;
+    }
+    if (!esds){
+      for (var scan=eStart+8; scan+8<=entryEnd; scan++){
+        var ss=U32(M,scan);
+        if (ss>=8 && scan+ss<=entryEnd && TYPE(M,scan+4)==="esds"){ esds={start:scan,size:ss}; break; }
+      }
+    }
+    if (!esds) return { aac:false, codec:audioCodecLabel("mp4a", null), entry:entryType };
+    var p=esds.start+8+4; /* skip box header + ver/flags */
+    function readDesc(){
+      var tag=M[p++], len=0, b, guard=0;
+      do { b=M[p++]; len=(len<<7)|(b&0x7f); } while ((b&0x80) && ++guard<4);
+      return { tag:tag, len:len, start:p };
+    }
+    var d1=readDesc(); if (d1.tag!==0x03) return { aac:false, codec:audioCodecLabel("mp4a", null), entry:entryType };
+    if (M[d1.start+2]&0xe0) return { aac:false, codec:audioCodecLabel("mp4a", null), entry:entryType }; /* streamDependence/URL/OCR flags */
+    p=d1.start+3;
+    var d2=readDesc(); if (d2.tag!==0x04) return { aac:false, codec:audioCodecLabel("mp4a", null), entry:entryType };
+    var objType=M[d2.start];
+    if (objType!==0x40) return { aac:false, codec:audioCodecLabel("mp4a", objType), entry:entryType };
+    p=d2.start+13;
+    var d3=readDesc(); if (d3.tag!==0x05||d3.len<2) return { aac:false, codec:"AAC (mp4a)", entry:entryType };
+    var aot=M[d3.start]>>3;
+    var freqIdx=((M[d3.start]&7)<<1)|(M[d3.start+1]>>7);
+    var chan, rate;
+    var FREQ=[96000,88200,64000,48000,44100,32000,24000,22050,16000,12000,11025,8000,7350];
+    if (freqIdx===15){
+      rate=(((M[d3.start+1]&0x7f)<<17)|(M[d3.start+2]<<9)|(M[d3.start+3]<<1)|(M[d3.start+4]>>7))>>>0;
+      chan=(M[d3.start+4]>>3)&0x0f;
+    } else {
+      if (freqIdx>=FREQ.length) return { aac:false, codec:"AAC (mp4a)", entry:entryType };
+      rate=FREQ[freqIdx];
+      chan=(M[d3.start+1]>>3)&0x0f;
+    }
+    /* Only AAC-LC mono/stereo can take appended AAC-LC silent frames;
+       HE-AAC and multichannel AAC are copied unchanged like any other
+       non-LC audio, with the tail on the added silent track. */
+    if (aot!==2 || (chan!==1&&chan!==2))
+      return { aac:false, codec:"AAC (mp4a, profile " + aot + ", " + chan + " ch)", entry:entryType };
+    return { aac:true, rate:(T.mdTs?T.mdTs:rate), chan:chan, codec:"AAC (mp4a)", entry:entryType };
+  }
+
+  /* Build a complete silent AAC audio trak from scratch (used when the
+     source has no audio track at all). The media is nFrames constant
+     silent AAC frames, written as ONE chunk in the appended region;
+     spotRel is the position of its single stco entry inside the trak
+     bytes, so the caller can point it at that chunk. */
+  function buildSilentTrak(trackID, nFrames, rate, mvTs){
+    var fl=SILENT_AAC[2].length;
+    var tk=new Uint8Array(84);
+    W32(tk,0,7); /* version 0, flags enabled|in_movie|in_preview */
+    W32(tk,12,trackID);
+    W32(tk,20,Math.round(nFrames*1024*mvTs/rate));
+    tk[36]=1; /* volume 0x0100 */
+    W32(tk,40,0x10000); W32(tk,56,0x10000); W32(tk,72,0x40000000); /* unity matrix */
+    var tkhd=makeBox("tkhd", tk);
+    var md=new Uint8Array(24);
+    W32(md,12,rate);
+    W32(md,16,nFrames*1024);
+    md[20]=0x55; md[21]=0xc4; /* language 'und' */
+    var mdhd=makeBox("mdhd", md);
+    var hd=new Uint8Array(36);
+    hd[8]=0x73; hd[9]=0x6f; hd[10]=0x75; hd[11]=0x6e; /* 'soun' */
+    var hn="SoundHandle";
+    for (var hi=0;hi<hn.length;hi++) hd[24+hi]=hn.charCodeAt(hi);
+    var hdlr=makeBox("hdlr", hd);
+    var smhd=makeBox("smhd", new Uint8Array(8));
+    var urlP=new Uint8Array(4); urlP[3]=1;
+    var urlBox=makeBox("url ", urlP);
+    var drefP=new Uint8Array(8+urlBox.length);
+    W32(drefP,4,1); drefP.set(urlBox,8);
+    var dinf=assemble("dinf", [makeBox("dref", drefP)]);
+    var esdsDesc=[0x03,25,(trackID>>8)&255,trackID&255,0x00,
+                  0x04,13,0x40,0x15,0,0,0,0,0,0,0,0,0,0,0,
+                  0x05,2,0x11,0x90, /* AudioSpecificConfig: AAC LC, 48 kHz, stereo */
+                  0x06,1,0x02];
+    var esdsP=new Uint8Array(4+esdsDesc.length);
+    esdsP.set(esdsDesc,4);
+    var esds=makeBox("esds", esdsP);
+    var mp4aP=new Uint8Array(28+esds.length);
+    mp4aP[7]=1;   /* data_reference_index */
+    mp4aP[17]=2;  /* channelcount */
+    mp4aP[19]=16; /* samplesize */
+    W32(mp4aP,24,rate*65536); /* samplerate, 16.16 fixed point */
+    mp4aP.set(esds,28);
+    var mp4a=makeBox("mp4a", mp4aP);
+    var stsdP=new Uint8Array(8+mp4a.length);
+    W32(stsdP,4,1); stsdP.set(mp4a,8);
+    var stsd=makeBox("stsd", stsdP);
+    var sttsP=new Uint8Array(16);
+    W32(sttsP,4,1); W32(sttsP,8,nFrames); W32(sttsP,12,1024);
+    var stts=makeBox("stts", sttsP);
+    var stscP=new Uint8Array(20);
+    W32(stscP,4,1); W32(stscP,8,1); W32(stscP,12,nFrames); W32(stscP,16,1);
+    var stsc=makeBox("stsc", stscP);
+    var stszP=new Uint8Array(12);
+    W32(stszP,4,fl); W32(stszP,8,nFrames);
+    var stsz=makeBox("stsz", stszP);
+    var stcoP=new Uint8Array(12);
+    W32(stcoP,4,1);
+    var stco=makeBox("stco", stcoP);
+    var stParts=[stsd,stts,stsc,stsz,stco], cur=8, stcoPos=-1, i;
+    for (i=0;i<stParts.length;i++){ if (stParts[i]===stco) stcoPos=cur; cur+=stParts[i].length; }
+    var stbl=assemble("stbl", stParts);
+    var spotInStbl=stcoPos+8+8; /* stco header + ver/flags+count */
+    var minfParts=[smhd,dinf,stbl]; cur=8; var stblPos=-1;
+    for (i=0;i<minfParts.length;i++){ if (minfParts[i]===stbl) stblPos=cur; cur+=minfParts[i].length; }
+    var minf=assemble("minf", minfParts);
+    var mdParts=[mdhd,hdlr,minf]; cur=8; var minfPos=-1;
+    for (i=0;i<mdParts.length;i++){ if (mdParts[i]===minf) minfPos=cur; cur+=mdParts[i].length; }
+    var mdia=assemble("mdia", mdParts);
+    var trak=assemble("trak", [tkhd, mdia]);
+    return { bytes:trak, spotRel:8+tkhd.length+minfPos+stblPos+spotInStbl };
+  }
+
+  /* ---------- shared output layout ----------
+     Output = [ftyp][new moov][mdat header][media chunks in source
+     order][appended silent frames]. Chunks are {srcOff, len} ranges
+     of the source; finishPlan assigns each chunk its output offset,
+     writes the offsets into the new moov (jobs), and returns Blob
+     parts that slice the source — the media bytes are never copied
+     through JS memory. jobs: [{pos, kind, entrySize, chunks}] — entry
+     i of the job's offset box gets chunks[i].outOff. tailJobs:
+     [{pos, kind}] — each gets the offset of the appended silent
+     region. Returns null on overlapping chunks. */
+  function finishPlan(src, ftypBytes, newMoov, chunks, jobs, tailJobs, frames, frameBytes, noAudioSource, mode){
+    chunks.sort(function(a,b){ return a.srcOff-b.srcOff; });
+    for (var i=1;i<chunks.length;i++)
+      if (chunks[i].srcOff < chunks[i-1].srcOff+chunks[i-1].len) return null;
+    var silentLen=frames*frameBytes.length;
+    var payloadTotal=silentLen;
+    chunks.forEach(function(c){ payloadTotal+=c.len; });
+    var mdatHdrLen=(8+payloadTotal<=0xffffffff)?8:16;
+    var pos=ftypBytes.length+newMoov.length+mdatHdrLen;
+    chunks.forEach(function(c){ c.outOff=pos; pos+=c.len; });
+    var tailOff=pos;
+    jobs.forEach(function(j){
+      for (var i=0;i<j.chunks.length;i++){
+        var p=j.pos+i*j.entrySize;
+        if (j.kind==="stco") W32(newMoov,p,j.chunks[i].outOff);
+        else W64(newMoov,p,j.chunks[i].outOff);
+      }
+    });
+    tailJobs.forEach(function(j){
+      if (j.kind==="stco") W32(newMoov,j.pos,tailOff);
+      else W64(newMoov,j.pos,tailOff);
+    });
+    var mdatHdr=new Uint8Array(mdatHdrLen);
+    if (mdatHdrLen===8) W32(mdatHdr,0,8+payloadTotal);
+    else { W32(mdatHdr,0,1); W64(mdatHdr,8,16+payloadTotal); }
+    mdatHdr[4]=0x6d; mdatHdr[5]=0x64; mdatHdr[6]=0x61; mdatHdr[7]=0x74; /* mdat */
+    var silent=new Uint8Array(silentLen);
+    for (var f=0;f<frames;f++) silent.set(frameBytes, f*frameBytes.length);
+    var parts=[ftypBytes, newMoov, mdatHdr];
+    chunks.forEach(function(c){ parts.push(src.slice(c.srcOff, c.srcOff+c.len)); });
+    parts.push(silent);
+    return { parts:parts, frames:frames, noAudioSource:noAudioSource, mode:mode };
+  }
+
+  /* Extend the last real (non-empty) edit-list segment of an audio
+     trak by the tail length. Many muxers write an elst whose segment
+     duration equals the OLD media duration (e.g. to skip AAC
+     priming); players that honour it would trim the appended tail,
+     so the segment must grow with the media. Unexpected structures
+     are returned unchanged. */
+  function patchElst(edtsBytes, addMovieDur){
+    try {
+      var kids=parseBoxes(edtsBytes, 8, edtsBytes.length);
+      if (!kids) return edtsBytes;
+      var elst=findBox(kids,"elst");
+      if (!elst) return edtsBytes;
+      var out=new Uint8Array(edtsBytes);
+      var ver=out[elst.pStart];
+      var count=U32(out, elst.pStart+4);
+      var entryLen=(ver===1)?20:12, fieldLen=(ver===1)?8:4;
+      var p=elst.pStart+8, lastPos=-1;
+      for (var i=0;i<count;i++){
+        var mtPos=p+fieldLen;
+        var isEmpty=(ver===1)
+          ? (U32(out,mtPos)===4294967295 && U32(out,mtPos+4)===4294967295)
+          : (S32(out,mtPos)===-1);
+        if (!isEmpty) lastPos=p;
+        p+=entryLen;
+      }
+      if (lastPos<0) return edtsBytes;
+      if (ver===1) W64(out, lastPos, U64(out,lastPos)+addMovieDur);
+      else W32(out, lastPos, U32(out,lastPos)+addMovieDur);
+      return out;
+    } catch(e){ return edtsBytes; }
+  }
+
+  /* ---------- regular (non-fragmented) MP4/MOV ----------
+     Rebuild one trak: chunk offsets are re-based by the caller via
+     spots; the target audio trak additionally gets its sample tables
+     extended with the silent tail frames. Returns
+     {bytes, spots, tailSpot, chunks, isAudio, tkhdDur, trackID}. */
+  function processTrakReg(M, trak, T, isTargetAudio, audioPlan, mdats){
+    var trackID=T.trackID, tkhdDur=T.tkhdDur, tkVer=T.tkVer;
+    var isAudio=T.handler==="soun";
+    var stKids=T.stKids;
+    var stco=findBox(stKids,"stco"), co64=findBox(stKids,"co64");
+    var offBox=stco||co64;
+    if (!offBox) return null;
+    var offKind=stco?"stco":"co64";
+    var entrySize=stco?4:8;
+    var offCount=U32(M, offBox.pStart+4);
+    function offVal(i){ return stco ? U32(M, offBox.pStart+8+i*4) : U64(M, offBox.pStart+8+i*8); }
+
+    /* --- chunk map from stsc + stsz --- */
+    var stszB=findBox(stKids,"stsz"), stscB=findBox(stKids,"stsc");
+    if (!stszB||!stscB) return null;
+    var szConst=U32(M, stszB.pStart+4), szCount=U32(M, stszB.pStart+8);
+    var scCount=U32(M, stscB.pStart+4);
+    if (offCount>0 && scCount<1) return null;
+    if (scCount && U32(M, stscB.pStart+8)!==1) return null; /* first stsc run must start at chunk 1 */
+    var spc=new Array(offCount), ci, ri;
+    for (ci=0; ci<offCount; ci++){
+      var run=0;
+      for (ri=0; ri<scCount; ri++){
+        if (U32(M, stscB.pStart+8+ri*12)<=ci+1) run=ri; else break;
+      }
+      spc[ci]=U32(M, stscB.pStart+8+run*12+4);
+    }
+    var totalSamples=0;
+    for (ci=0; ci<offCount; ci++) totalSamples+=spc[ci];
+    if (totalSamples!==szCount) return null;
+    var prefix=null;
+    if (!szConst){
+      prefix=new Float64Array(szCount+1);
+      for (ci=0; ci<szCount; ci++) prefix[ci+1]=prefix[ci]+U32(M, stszB.pStart+12+ci*4);
+    }
+    var chunks=[], sampleIdx=0;
+    for (ci=0; ci<offCount; ci++){
+      var len=szConst ? spc[ci]*szConst : (prefix[sampleIdx+spc[ci]]-prefix[sampleIdx]);
+      var off=offVal(ci);
+      chunks.push({srcOff:off, len:len});
+      sampleIdx+=spc[ci];
+      var inside=false;
+      for (ri=0; ri<mdats.length; ri++)
+        if (off>=mdats[ri].pStart && off+len<=mdats[ri].pEnd){ inside=true; break; }
+      if (!inside) return null;
+    }
+
+    /* --- rebuild stbl --- */
+    var tailSpot=null, newTkhdDur=tkhdDur;
+    var stParts=[];
+    for (var si=0; si<stKids.length; si++){
+      var sb=stKids[si];
+      var raw=M.subarray(sb.start, sb.start+sb.size);
+      if (sb===offBox){
+        var extra=(isTargetAudio&&audioPlan)?entrySize:0;
+        var nb=new Uint8Array(sb.size+extra);
+        nb.set(raw,0);
+        W32(nb,0,nb.length);
+        if (extra) W32(nb, sb.header+4, offCount+1); /* entry_count */
+        stParts.push({type:sb.type, bytes:nb, isOff:true});
+      } else if (isTargetAudio&&audioPlan&&sb.type==="stsz"){
+        var constSz=U32(M, sb.pStart+4);
+        if (constSz!==0){
+          /* constant sample-size form: expand to explicit entries so
+             the (different-sized) silent frames can be appended */
+          var cntE=U32(M, sb.pStart+8);
+          var nbE=new Uint8Array(8+12+(cntE+audioPlan.frames)*4);
+          nbE.set(M.subarray(sb.start, sb.start+20),0);
+          W32(nbE,0,nbE.length);
+          W32(nbE,12,0); /* sample_size = 0 → explicit entries */
+          W32(nbE,16,cntE+audioPlan.frames);
+          for (var ei=0; ei<cntE; ei++) W32(nbE, 20+ei*4, constSz);
+          for (ei=0; ei<audioPlan.frames; ei++) W32(nbE, 20+(cntE+ei)*4, audioPlan.frameLen);
+          stParts.push({type:sb.type, bytes:nbE});
+        } else {
+          var cnt2=U32(M, sb.pStart+8);
+          var nb2=new Uint8Array(sb.size+audioPlan.frames*4);
+          nb2.set(raw,0);
+          W32(nb2,0,nb2.length);
+          W32(nb2, sb.header+8, cnt2+audioPlan.frames);
+          for (var fi=0; fi<audioPlan.frames; fi++) W32(nb2, sb.size+fi*4, audioPlan.frameLen);
+          stParts.push({type:sb.type, bytes:nb2});
+        }
+      } else if (isTargetAudio&&audioPlan&&sb.type==="stts"){
+        var tc=U32(M, sb.pStart+4);
+        if (tc<1) return null;
+        var lastDelta=U32(M, sb.pStart+8+(tc-1)*8+4);
+        if (lastDelta===1024){
+          var nb3=new Uint8Array(sb.size); nb3.set(raw,0);
+          var lc=U32(M, sb.pStart+8+(tc-1)*8);
+          W32(nb3, sb.header+8+(tc-1)*8, lc+audioPlan.frames);
+          stParts.push({type:sb.type, bytes:nb3});
+        } else {
+          var nb4=new Uint8Array(sb.size+8); nb4.set(raw,0);
+          W32(nb4,0,nb4.length);
+          W32(nb4, sb.header+4, tc+1);
+          W32(nb4, sb.size, audioPlan.frames); W32(nb4, sb.size+4, 1024);
+          stParts.push({type:sb.type, bytes:nb4});
+        }
+      } else if (isTargetAudio&&audioPlan&&sb.type==="stsc"){
+        var sc=U32(M, sb.pStart+4);
+        if (sc<1) return null;
+        var lastSpc=U32(M, sb.pStart+8+(sc-1)*12+4);
+        var lastSdi=U32(M, sb.pStart+8+(sc-1)*12+8);
+        if (lastSpc===audioPlan.frames){
+          stParts.push({type:sb.type, bytes:raw});
+        } else {
+          var nb5=new Uint8Array(sb.size+12); nb5.set(raw,0);
+          W32(nb5,0,nb5.length);
+          W32(nb5, sb.header+4, sc+1);
+          W32(nb5, sb.size, offCount+1); W32(nb5, sb.size+4, audioPlan.frames); W32(nb5, sb.size+8, lastSdi);
+          stParts.push({type:sb.type, bytes:nb5});
+        }
+      } else {
+        stParts.push({type:sb.type, bytes:raw});
+      }
+    }
+    var stblList=stParts.map(function(p){ return p.bytes; });
+    var offIdx=-1;
+    stParts.forEach(function(p,i){ if (p.isOff) offIdx=i; });
+    if (offIdx<0) return null;
+    var stblAsm=assembleTracked("stbl", stblList, offIdx);
+    var newStbl=stblAsm.bytes;
+    var spot={ entriesPos:stblAsm.targetPos+16, kind:offKind, count:offCount, entrySize:entrySize };
+    var tSpot=null;
+    if (isTargetAudio&&audioPlan)
+      tSpot={ entriesPos:stblAsm.targetPos+16, kind:offKind, entrySize:entrySize, index:offCount };
+
+    /* --- rebuild minf --- */
+    var minfParts=[], minfIdx=-1;
+    for (var mi=0; mi<T.minfKids.length; mi++){
+      var mk=T.minfKids[mi];
+      if (mk===T.stbl){ minfIdx=minfParts.length; minfParts.push(newStbl); }
+      else minfParts.push(M.subarray(mk.start, mk.start+mk.size));
+    }
+    var minfAsm=assembleTracked("minf", minfParts, minfIdx);
+    var newMinf=minfAsm.bytes;
+    spot.entriesPos+=minfAsm.targetPos;
+    if (tSpot) tSpot.entriesPos+=minfAsm.targetPos;
+
+    /* --- rebuild mdia (patch mdhd duration for the audio trak) --- */
+    var mdParts=[], mdiaIdx=-1;
+    for (var di=0; di<T.mdKids.length; di++){
+      var dk=T.mdKids[di];
+      if (dk===T.minf){ mdiaIdx=mdParts.length; mdParts.push(newMinf); }
+      else if (dk===T.mdhd && isTargetAudio && audioPlan){
+        var mdCopy=new Uint8Array(M.subarray(dk.start, dk.start+dk.size));
+        if (T.mdVer===0){ var md0=U32(mdCopy,8+16); W32(mdCopy,8+16, md0+audioPlan.frames*1024); }
+        else if (T.mdVer===1){ var md1=U64(mdCopy,8+24); W64(mdCopy,8+24, md1+audioPlan.frames*1024); }
+        else return null;
+        mdParts.push(mdCopy);
+      }
+      else mdParts.push(M.subarray(dk.start, dk.start+dk.size));
+    }
+    var mdiaAsm=assembleTracked("mdia", mdParts, mdiaIdx);
+    var newMdia=mdiaAsm.bytes;
+    spot.entriesPos+=mdiaAsm.targetPos;
+    if (tSpot) tSpot.entriesPos+=mdiaAsm.targetPos;
+
+    /* --- rebuild trak (patch tkhd duration for the audio trak) --- */
+    var tkParts=[], trakIdx=-1;
+    for (var ki=0; ki<T.kids.length; ki++){
+      var kk=T.kids[ki];
+      if (kk===T.mdia){ trakIdx=tkParts.length; tkParts.push(newMdia); }
+      else if (kk.type==="edts" && isTargetAudio && audioPlan){
+        tkParts.push(patchElst(M.subarray(kk.start, kk.start+kk.size), audioPlan.addMovieDur));
+      }
+      else if (kk===T.tkhd && isTargetAudio && audioPlan){
+        var tkCopy=new Uint8Array(M.subarray(kk.start, kk.start+kk.size));
+        if (tkVer===0) W32(tkCopy, 8+20, tkhdDur+audioPlan.addMovieDur);
+        else W64(tkCopy, 8+28, tkhdDur+audioPlan.addMovieDur);
+        newTkhdDur=tkhdDur+audioPlan.addMovieDur;
+        tkParts.push(tkCopy);
+      }
+      else tkParts.push(M.subarray(kk.start, kk.start+kk.size));
+    }
+    var trakAsm=assembleTracked("trak", tkParts, trakIdx);
+    spot.entriesPos+=trakAsm.targetPos;
+    if (tSpot) tSpot.entriesPos+=trakAsm.targetPos;
+
+    return { bytes:trakAsm.bytes, spots:[spot], tailSpot:tSpot, chunks:chunks,
+             isAudio:isAudio, tkhdDur:newTkhdDur, trackID:trackID };
+  }
+
+  function planRegular(src, ftypBytes, M, mdats, tailSec, diag){
+    function fail(r){ if(!diag.reason) diag.reason=r; return null; }
+    var moovKids=parseBoxes(M,0,M.length);
+    if (!moovKids) return fail("parse");
+    var mvhd=findBox(moovKids,"mvhd");
+    if (!mvhd) return fail("parse");
+    var mvVer=M[mvhd.pStart], movieTs, movieDur;
+    if (mvVer===0){ movieTs=U32(M,mvhd.pStart+12); movieDur=U32(M,mvhd.pStart+16); }
+    else if (mvVer===1){ movieTs=U32(M,mvhd.pStart+20); movieDur=U64(M,mvhd.pStart+24); }
+    else return fail("parse");
+    if (!movieTs) return fail("parse");
+
+    var trakBoxes=[], maxTrackID=0, audioInfo=null, anyAudio=null;
+    for (var qi=0; qi<moovKids.length; qi++){
+      var kb=moovKids[qi];
+      if (kb.type!=="trak") continue;
+      var T=parseTrak(M, kb);
+      if (!T) return fail("tables");
+      kb._T=T;
+      trakBoxes.push(kb);
+      if (T.trackID>maxTrackID) maxTrackID=T.trackID;
+      var et=stsdEntryType(M,T);
+      if (et==="encv"||et==="enca") return fail("cenc");
+      if (T.handler==="vide" && et && !diag.video) diag.video=videoCodecLabel(et);
+      var ai=inspectAudio(M,T);
+      if (ai&&ai.bad) return fail(ai.bad);
+      if (ai){
+        if (!diag.audio) diag.audio=ai.codec;
+        if (ai.aac && !audioInfo) audioInfo={T:T, rate:ai.rate, chan:ai.chan};
+        else if (!anyAudio) anyAudio=ai;
+      }
+    }
+    if (!trakBoxes.length) return fail("parse");
+
+    var frameBytes=null, frames=0, audioPlan=null;
+    if (audioInfo){
+      frameBytes=SILENT_AAC[audioInfo.chan];
+      frames=Math.max(1, Math.round(tailSec*audioInfo.rate/1024));
+      audioPlan={ frames:frames, frameLen:frameBytes.length,
+                  addMovieDur:Math.round(frames*1024*movieTs/audioInfo.rate) };
+    }
+
+    var processed={}, newMaxDur=movieDur;
+    for (var pi=0; pi<moovKids.length; pi++){
+      var kid=moovKids[pi];
+      if (kid.type!=="trak") continue;
+      var isA=!!(audioInfo && kid===audioInfo.T.box);
+      var res=processTrakReg(M, kid, kid._T, isA, isA?audioPlan:null, mdats);
+      if (!res) return fail("tables");
+      processed[pi]=res;
+      if (res.tkhdDur>newMaxDur) newMaxDur=res.tkhdDur;
+    }
+
+    /* A silent AAC track is synthesised when there is no patchable
+       AAC track: either the file has no audio at all (then the synth
+       track is also cloned, to reach two audio tracks), or its audio
+       is a codec we copy unchanged — MP3, Opus, PCM, … — in which
+       case the original track stays as-is and the synth track alone
+       is the second track, carrying the full duration + the tail. */
+    var synth=null, synthClone=false;
+    if (!audioInfo){
+      var durSec=newMaxDur/movieTs;
+      frames=Math.max(1, Math.ceil((durSec+tailSec)*48000/1024));
+      frameBytes=SILENT_AAC[2];
+      var synthDurMovie=Math.round(frames*1024*movieTs/48000);
+      if (synthDurMovie>newMaxDur) newMaxDur=synthDurMovie;
+      synth=buildSilentTrak(maxTrackID+1, frames, 48000, movieTs);
+      synthClone=!anyAudio;
+    }
+    var audioCloneID=audioInfo ? maxTrackID+1 : maxTrackID+2;
+
+    var parts=[], jobs=[], tailJobs=[], allChunks=[], mCursor=8;
+    for (var ci2=0; ci2<moovKids.length; ci2++){
+      var ck=moovKids[ci2];
+      if (ck.type==="trak" && processed[ci2]){
+        var pr=processed[ci2];
+        parts.push(pr.bytes);
+        pr.chunks.forEach(function(c){ allChunks.push(c); });
+        pr.spots.forEach(function(sp){
+          jobs.push({pos:mCursor+sp.entriesPos, kind:sp.kind, entrySize:sp.entrySize, chunks:pr.chunks});
+        });
+        if (pr.tailSpot)
+          tailJobs.push({pos:mCursor+pr.tailSpot.entriesPos+pr.tailSpot.index*pr.tailSpot.entrySize, kind:pr.tailSpot.kind});
+        mCursor+=pr.bytes.length;
+        if (audioInfo && ck===audioInfo.T.box){
+          var clone=new Uint8Array(pr.bytes);
+          var cKids=parseBoxes(clone, 8, clone.length);
+          if (!cKids) return fail("tables");
+          var cTkhd=findBox(cKids,"tkhd");
+          if (!cTkhd) return fail("tables");
+          var cVer=clone[cTkhd.pStart];
+          if (cVer===0) W32(clone, cTkhd.pStart+12, audioCloneID);
+          else if (cVer===1) W32(clone, cTkhd.pStart+20, audioCloneID);
+          else return fail("tables");
+          parts.push(clone);
+          pr.spots.forEach(function(sp){
+            jobs.push({pos:mCursor+sp.entriesPos, kind:sp.kind, entrySize:sp.entrySize, chunks:pr.chunks});
+          });
+          if (pr.tailSpot)
+            tailJobs.push({pos:mCursor+pr.tailSpot.entriesPos+pr.tailSpot.index*pr.tailSpot.entrySize, kind:pr.tailSpot.kind});
+          mCursor+=clone.length;
+        }
+      } else if (ck.type==="mvhd"){
+        var mvCopy=new Uint8Array(M.subarray(ck.start, ck.start+ck.size));
+        if (mvVer===0) W32(mvCopy, 8+16, newMaxDur); else W64(mvCopy, 8+24, newMaxDur);
+        W32(mvCopy, mvCopy.length-4, audioCloneID+1); /* next_track_ID is the last field */
+        parts.push(mvCopy); mCursor+=mvCopy.length;
+      } else {
+        var raw2=M.subarray(ck.start, ck.start+ck.size);
+        parts.push(raw2); mCursor+=raw2.length;
+      }
+    }
+    if (synth){
+      parts.push(synth.bytes);
+      tailJobs.push({pos:mCursor+synth.spotRel, kind:"stco"});
+      mCursor+=synth.bytes.length;
+      if (synthClone){
+        var sClone=new Uint8Array(synth.bytes);
+        var scKids=parseBoxes(sClone, 8, sClone.length);
+        var scTkhd=scKids?findBox(scKids,"tkhd"):null;
+        if (!scTkhd) return fail("tables");
+        W32(sClone, scTkhd.pStart+12, audioCloneID);
+        parts.push(sClone);
+        tailJobs.push({pos:mCursor+synth.spotRel, kind:"stco"});
+        mCursor+=sClone.length;
+      }
+    }
+    var newMoov=assemble("moov", parts);
+    var fp=finishPlan(src, ftypBytes, newMoov, allChunks, jobs, tailJobs, frames, frameBytes, !audioInfo, "flat");
+    if (!fp) return fail("tables");
+    if (anyAudio && !audioInfo) fp.keptCodec=anyAudio.codec;
+    return fp;
+  }
+
+  /* ---------- fragmented MP4 (fMP4: moof/mdat sequences) ----------
+     Parses every moof's trafs/truns into per-track sample tables,
+     then builds a regular (non-fragmented) MP4: fresh stbl tables,
+     media referenced in place as Blob slices. Sample data addressing
+     follows ISO 14496-12: tfhd base-data-offset when present, else
+     moof start with default-base-is-moof, else the running end of the
+     previous fragment data; trun data-offsets are relative to that
+     base, and a trun without one continues where the last run ended. */
+  async function planFragmented(src, reader, top, ftypBytes, M, mdats, tailSec, diag, onProgress){
+    function fail(r){ if(!diag.reason) diag.reason=r; return null; }
+    var moovKids=parseBoxes(M,0,M.length);
+    if (!moovKids) return fail("parse");
+    var mvhd=findBox(moovKids,"mvhd");
+    if (!mvhd) return fail("parse");
+    var mvVer=M[mvhd.pStart], movieTs;
+    if (mvVer===0) movieTs=U32(M,mvhd.pStart+12);
+    else if (mvVer===1) movieTs=U32(M,mvhd.pStart+20);
+    else return fail("parse");
+    if (!movieTs) return fail("parse");
+
+    /* trex defaults per track */
+    var trex={};
+    var mvex=findBox(moovKids,"mvex");
+    if (mvex){
+      var mvKids=parseBoxes(M, mvex.pStart, mvex.pEnd)||[];
+      mvKids.forEach(function(tx){
+        if (tx.type!=="trex") return;
+        trex[U32(M,tx.pStart+4)]={ dur:U32(M,tx.pStart+12), size:U32(M,tx.pStart+16), flags:U32(M,tx.pStart+20) };
+      });
+    }
+
+    /* track records from the moov */
+    var tracks=[], byID={}, maxTrackID=0, audioInfo=null, anyAudio=null;
+    for (var ti=0; ti<moovKids.length; ti++){
+      var kb=moovKids[ti];
+      if (kb.type!=="trak") continue;
+      var T=parseTrak(M, kb);
+      if (!T) return fail("tables");
+      var et=stsdEntryType(M,T);
+      if (et==="encv"||et==="enca") return fail("cenc");
+      if (T.handler==="vide" && et && !diag.video) diag.video=videoCodecLabel(et);
+      var rec={ T:T, sizes:[], durs:[], ctos:[], flags:[], chunks:[], totalDur:0 };
+      tracks.push(rec); byID[T.trackID]=rec;
+      if (T.trackID>maxTrackID) maxTrackID=T.trackID;
+      var ai=inspectAudio(M,T);
+      if (ai&&ai.bad) return fail(ai.bad);
+      if (ai){
+        if (!diag.audio) diag.audio=ai.codec;
+        if (ai.aac && !audioInfo) audioInfo={rec:rec, rate:ai.rate, chan:ai.chan};
+        else if (!anyAudio) anyAudio=ai;
+      }
+    }
+    if (!tracks.length) return fail("parse");
+
+    /* walk the fragments */
+    var moofs=top.filter(function(t){ return t.type==="moof"; });
+    if (!moofs.length) return fail("frag-parse");
+    var allChunks=[];
+    for (var mi=0; mi<moofs.length; mi++){
+      var moofBox=moofs[mi];
+      var mb=await reader.read(moofBox.start, moofBox.size);
+      if (mb.length<moofBox.size) return fail("frag-parse");
+      var mk=parseBoxes(mb, moofBox.header, moofBox.size);
+      if (!mk) return fail("frag-parse");
+      var nextFree=moofBox.start+moofBox.size; /* running end of fragment data */
+      for (var fi=0; fi<mk.length; fi++){
+        var traf=mk[fi];
+        if (traf.type!=="traf") continue;
+        var tfKids=parseBoxes(mb, traf.pStart, traf.pEnd);
+        if (!tfKids) return fail("frag-parse");
+        var tfhd=findBox(tfKids,"tfhd");
+        if (!tfhd) return fail("frag-parse");
+        var tfFlags=U32(mb, tfhd.pStart)&0xffffff;
+        var trackID=U32(mb, tfhd.pStart+4);
+        var rec=byID[trackID];
+        if (!rec) return fail("frag-parse");
+        var p=tfhd.pStart+8, baseOff=null, defDur=null, defSize=null, defFlags=null;
+        if (tfFlags&0x000001){ baseOff=U64(mb,p); p+=8; }
+        if (tfFlags&0x000002){ p+=4; }
+        if (tfFlags&0x000008){ defDur=U32(mb,p); p+=4; }
+        if (tfFlags&0x000010){ defSize=U32(mb,p); p+=4; }
+        if (tfFlags&0x000020){ defFlags=U32(mb,p); p+=4; }
+        var trexD=trex[trackID]||null;
+        if (defDur==null&&trexD) defDur=trexD.dur;
+        if (defSize==null&&trexD) defSize=trexD.size;
+        if (defFlags==null&&trexD) defFlags=trexD.flags;
+        var trafBase=baseOff!=null ? baseOff : ((tfFlags&0x020000) ? moofBox.start : nextFree);
+        var trafCursor=null;
+        for (var ui=0; ui<tfKids.length; ui++){
+          var trun=tfKids[ui];
+          if (trun.type!=="trun") continue;
+          var tVer=mb[trun.pStart];
+          var tFlags=U32(mb, trun.pStart)&0xffffff;
+          var count=U32(mb, trun.pStart+4);
+          var tp=trun.pStart+8, dataOff=null, firstFlags=null;
+          if (tFlags&0x000001){ dataOff=S32(mb,tp); tp+=4; }
+          if (tFlags&0x000004){ firstFlags=U32(mb,tp); tp+=4; }
+          var hasDur=!!(tFlags&0x000100), hasSize=!!(tFlags&0x000200),
+              hasFlags=!!(tFlags&0x000400), hasCto=!!(tFlags&0x000800);
+          var runStart=dataOff!=null ? trafBase+dataOff : (trafCursor!=null ? trafCursor : nextFree);
+          var cursor=runStart;
+          for (var si2=0; si2<count; si2++){
+            var dur=hasDur?U32(mb,tp):defDur; if (hasDur) tp+=4;
+            var size=hasSize?U32(mb,tp):defSize; if (hasSize) tp+=4;
+            var fl=hasFlags?U32(mb,tp):defFlags; if (hasFlags) tp+=4;
+            if (si2===0&&firstFlags!=null) fl=firstFlags;
+            var cto=0;
+            if (hasCto){ cto=(tVer===1)?S32(mb,tp):U32(mb,tp); tp+=4; }
+            if (dur==null||size==null) return fail("frag-parse");
+            rec.sizes.push(size); rec.durs.push(dur); rec.ctos.push(cto);
+            rec.flags.push(fl==null?-1:fl);
+            rec.totalDur+=dur;
+            cursor+=size;
+          }
+          var runLen=cursor-runStart;
+          var inside=false;
+          for (var vi=0; vi<mdats.length; vi++)
+            if (runStart>=mdats[vi].pStart && runStart+runLen<=mdats[vi].pEnd){ inside=true; break; }
+          if (!inside||runStart<0) return fail("frag-parse");
+          var chunk={srcOff:runStart, len:runLen, count:count};
+          rec.chunks.push(chunk); allChunks.push(chunk);
+          trafCursor=cursor;
+          if (cursor>nextFree) nextFree=cursor;
+        }
+      }
+      if (onProgress) onProgress((mi+1)/moofs.length, "fragments");
+    }
+
+    var frameBytes=null, frames=0, audioPlan=null;
+    if (audioInfo){
+      frameBytes=SILENT_AAC[audioInfo.chan];
+      frames=Math.max(1, Math.round(tailSec*audioInfo.rate/1024));
+      audioPlan={ frames:frames, frameLen:frameBytes.length, addMovieDur:Math.round(frames*1024*movieTs/audioInfo.rate) };
+    }
+    if (onProgress) onProgress(1, "build");
+
+    var useCo64=(src.size+1048576)>0xffffffff;
+
+    /* Build a fresh stbl for one track from its fragment tables.
+       withTail appends the silent-tail frames/chunk to the tables. */
+    function buildStblFrag(rec, withTail){
+      var T=rec.T;
+      var sttsEntries=rle(rec.durs);
+      if (withTail){
+        if (sttsEntries.length && sttsEntries[sttsEntries.length-1][1]===1024)
+          sttsEntries[sttsEntries.length-1][0]+=audioPlan.frames;
+        else sttsEntries.push([audioPlan.frames,1024]);
+      }
+      var sttsP=new Uint8Array(8+sttsEntries.length*8);
+      W32(sttsP,4,sttsEntries.length);
+      sttsEntries.forEach(function(e,i){ W32(sttsP,8+i*8,e[0]); W32(sttsP,12+i*8,e[1]); });
+      var stts=makeBox("stts", sttsP);
+
+      var counts=rec.chunks.map(function(c){ return c.count; });
+      if (withTail) counts.push(audioPlan.frames);
+      var scEntries=[];
+      counts.forEach(function(c,i){
+        if (!(scEntries.length && scEntries[scEntries.length-1][1]===c))
+          scEntries.push([i+1, c, 1]);
+      });
+      var stscP=new Uint8Array(8+scEntries.length*12);
+      W32(stscP,4,scEntries.length);
+      scEntries.forEach(function(e,i){ W32(stscP,8+i*12,e[0]); W32(stscP,12+i*12,e[1]); W32(stscP,16+i*12,e[2]); });
+      var stsc=makeBox("stsc", stscP);
+
+      var sizes=rec.sizes;
+      var allSame=sizes.length>0, sv=sizes[0], i;
+      for (i=1;i<sizes.length;i++) if (sizes[i]!==sv){ allSame=false; break; }
+      var totalCount=sizes.length+(withTail?audioPlan.frames:0);
+      var stsz;
+      if (allSame && (!withTail || audioPlan.frameLen===sv)){
+        var stszP=new Uint8Array(12);
+        W32(stszP,4,sv); W32(stszP,8,totalCount);
+        stsz=makeBox("stsz", stszP);
+      } else {
+        var stszP2=new Uint8Array(12+totalCount*4);
+        W32(stszP2,8,totalCount);
+        sizes.forEach(function(s,ix){ W32(stszP2,12+ix*4,s); });
+        if (withTail) for (i=0;i<audioPlan.frames;i++) W32(stszP2,12+(sizes.length+i)*4, audioPlan.frameLen);
+        stsz=makeBox("stsz", stszP2);
+      }
+
+      var nChunks=rec.chunks.length+(withTail?1:0);
+      var esz=useCo64?8:4;
+      var stcoP=new Uint8Array(8+nChunks*esz);
+      W32(stcoP,4,nChunks);
+      var stcoBox=makeBox(useCo64?"co64":"stco", stcoP);
+
+      var stss=null, anyFlags=false, anyNonSync=false;
+      rec.flags.forEach(function(f){ if (f!==-1){ anyFlags=true; if (f&0x10000) anyNonSync=true; } });
+      if (anyFlags&&anyNonSync){
+        var syncIdx=[];
+        rec.flags.forEach(function(f,ix){ if (f===-1||!(f&0x10000)) syncIdx.push(ix+1); });
+        var stssP=new Uint8Array(8+syncIdx.length*4);
+        W32(stssP,4,syncIdx.length);
+        syncIdx.forEach(function(v,ix){ W32(stssP,8+ix*4,v); });
+        stss=makeBox("stss", stssP);
+      }
+
+      var ctts=null, anyCto=false, anyNeg=false;
+      rec.ctos.forEach(function(c){ if (c!==0) anyCto=true; if (c<0) anyNeg=true; });
+      if (anyCto){
+        var ctEntries=rle(rec.ctos);
+        var cttsP=new Uint8Array(8+ctEntries.length*8);
+        if (anyNeg) cttsP[0]=1; /* version 1: signed offsets */
+        W32(cttsP,4,ctEntries.length);
+        ctEntries.forEach(function(e,ix){ W32(cttsP,8+ix*8,e[0]); W32(cttsP,12+ix*8,e[1]); });
+        ctts=makeBox("ctts", cttsP);
+      }
+
+      var stsd=findBox(T.stKids,"stsd");
+      var stParts=[M.subarray(stsd.start, stsd.start+stsd.size), stts, stsc, stsz, stcoBox];
+      if (stss) stParts.push(stss);
+      if (ctts) stParts.push(ctts);
+      T.stKids.forEach(function(k){
+        if (["stsd","stts","stsc","stsz","stco","co64","stss","ctts"].indexOf(k.type)>=0) return;
+        if (withTail&&k.type==="sdtp") return; /* per-sample box: sample count changed */
+        stParts.push(M.subarray(k.start, k.start+k.size));
+      });
+      var asm=assembleTracked("stbl", stParts, 4); /* stco/co64 is child #4 */
+      return { bytes:asm.bytes, entriesPos:asm.targetPos+16,
+               kind:useCo64?"co64":"stco", entrySize:esz };
+    }
+
+    function buildTrakFrag(rec, withTail, trackIDOverride){
+      var T=rec.T;
+      var stblRes=buildStblFrag(rec, withTail);
+      var minfParts=[], minfIdx=-1;
+      T.minfKids.forEach(function(k){
+        if (k===T.stbl){ minfIdx=minfParts.length; minfParts.push(stblRes.bytes); }
+        else minfParts.push(M.subarray(k.start,k.start+k.size));
+      });
+      var minfAsm=assembleTracked("minf", minfParts, minfIdx);
+      var mediaDur=rec.totalDur+(withTail?audioPlan.frames*1024:0);
+      var mdParts=[], mdiaIdx=-1;
+      T.mdKids.forEach(function(k){
+        if (k===T.minf){ mdiaIdx=mdParts.length; mdParts.push(minfAsm.bytes); }
+        else if (k===T.mdhd){
+          var mdCopy=new Uint8Array(M.subarray(k.start,k.start+k.size));
+          if (T.mdVer===0) W32(mdCopy,8+16,mediaDur); else W64(mdCopy,8+24,mediaDur);
+          mdParts.push(mdCopy);
+        }
+        else mdParts.push(M.subarray(k.start,k.start+k.size));
+      });
+      var mdiaAsm=assembleTracked("mdia", mdParts, mdiaIdx);
+      var tkDur=T.mdTs ? Math.round(mediaDur*movieTs/T.mdTs) : 0;
+      var tkParts=[], trakIdx=-1;
+      T.kids.forEach(function(k){
+        if (k===T.mdia){ trakIdx=tkParts.length; tkParts.push(mdiaAsm.bytes); }
+        else if (k.type==="edts" && withTail){
+          tkParts.push(patchElst(M.subarray(k.start,k.start+k.size), audioPlan.addMovieDur));
+        }
+        else if (k===T.tkhd){
+          var tkCopy=new Uint8Array(M.subarray(k.start,k.start+k.size));
+          if (trackIDOverride!=null){
+            if (T.tkVer===0) W32(tkCopy,8+12,trackIDOverride); else W32(tkCopy,8+20,trackIDOverride);
+          }
+          if (T.tkVer===0) W32(tkCopy,8+20,tkDur); else W64(tkCopy,8+28,tkDur);
+          tkParts.push(tkCopy);
+        }
+        else tkParts.push(M.subarray(k.start,k.start+k.size));
+      });
+      var trakAsm=assembleTracked("trak", tkParts, trakIdx);
+      return { bytes:trakAsm.bytes,
+               entriesPos:trakAsm.targetPos+mdiaAsm.targetPos+minfAsm.targetPos+stblRes.entriesPos,
+               kind:stblRes.kind, entrySize:stblRes.entrySize, tkDur:tkDur };
+    }
+
+    var audioCloneID=audioInfo ? maxTrackID+1 : maxTrackID+2;
+    var synth=null, synthClone=false;
+    if (!audioInfo){
+      var maxDurSec=0;
+      tracks.forEach(function(r){ if (r.T.mdTs) maxDurSec=Math.max(maxDurSec, r.totalDur/r.T.mdTs); });
+      frames=Math.max(1, Math.ceil((maxDurSec+tailSec)*48000/1024));
+      frameBytes=SILENT_AAC[2];
+      synth=buildSilentTrak(maxTrackID+1, frames, 48000, movieTs);
+      synthClone=!anyAudio;
+    }
+
+    /* build every trak first so mvhd can carry the true duration */
+    var builtByKid={}, newMaxDur=0;
+    moovKids.forEach(function(kb, idx){
+      if (kb.type!=="trak") return;
+      var rec=null;
+      tracks.forEach(function(r){ if (r.T.box===kb) rec=r; });
+      var built=buildTrakFrag(rec, !!(audioInfo&&rec===audioInfo.rec), null);
+      builtByKid[idx]=built;
+      if (built.tkDur>newMaxDur) newMaxDur=built.tkDur;
+    });
+    if (synth){
+      var synthDurMovie=Math.round(frames*1024*movieTs/48000);
+      if (synthDurMovie>newMaxDur) newMaxDur=synthDurMovie;
+    }
+
+    var moovParts=[], jobs=[], tailJobs=[], mCursor=8;
+    moovKids.forEach(function(kb, idx){
+      if (kb.type==="mvhd"){
+        var mvCopy=new Uint8Array(M.subarray(kb.start,kb.start+kb.size));
+        if (mvVer===0) W32(mvCopy,8+16,newMaxDur); else W64(mvCopy,8+24,newMaxDur);
+        W32(mvCopy, mvCopy.length-4, audioCloneID+1);
+        moovParts.push(mvCopy); mCursor+=mvCopy.length;
+      } else if (kb.type==="mvex"){
+        /* dropped: the flattened file has no fragments */
+      } else if (kb.type==="trak"){
+        var built=builtByKid[idx], rec=null;
+        tracks.forEach(function(r){ if (r.T.box===kb) rec=r; });
+        moovParts.push(built.bytes);
+        jobs.push({pos:mCursor+built.entriesPos, kind:built.kind, entrySize:built.entrySize, chunks:rec.chunks});
+        if (audioInfo&&rec===audioInfo.rec)
+          tailJobs.push({pos:mCursor+built.entriesPos+rec.chunks.length*built.entrySize, kind:built.kind});
+        mCursor+=built.bytes.length;
+        if (audioInfo&&rec===audioInfo.rec){
+          var cloneBuilt=buildTrakFrag(rec, true, audioCloneID);
+          moovParts.push(cloneBuilt.bytes);
+          jobs.push({pos:mCursor+cloneBuilt.entriesPos, kind:cloneBuilt.kind, entrySize:cloneBuilt.entrySize, chunks:rec.chunks});
+          tailJobs.push({pos:mCursor+cloneBuilt.entriesPos+rec.chunks.length*cloneBuilt.entrySize, kind:cloneBuilt.kind});
+          mCursor+=cloneBuilt.bytes.length;
+        }
+      } else {
+        var raw=M.subarray(kb.start, kb.start+kb.size);
+        moovParts.push(raw); mCursor+=raw.length;
+      }
+    });
+    if (synth){
+      moovParts.push(synth.bytes);
+      tailJobs.push({pos:mCursor+synth.spotRel, kind:"stco"});
+      mCursor+=synth.bytes.length;
+      if (synthClone){
+        var sClone=new Uint8Array(synth.bytes);
+        var scKids=parseBoxes(sClone, 8, sClone.length);
+        var scTkhd=scKids?findBox(scKids,"tkhd"):null;
+        if (!scTkhd) return fail("tables");
+        W32(sClone, scTkhd.pStart+12, audioCloneID);
+        moovParts.push(sClone);
+        tailJobs.push({pos:mCursor+synth.spotRel, kind:"stco"});
+        mCursor+=sClone.length;
+      }
+    }
+    var newMoov=assemble("moov", moovParts);
+    var fp=finishPlan(src, ftypBytes, newMoov, allChunks, jobs, tailJobs, frames, frameBytes, !audioInfo, "frag");
+    if (!fp) return fail("tables");
+    if (anyAudio && !audioInfo) fp.keptCodec=anyAudio.codec;
+    return fp;
+  }
+
+  /* ---------- entry point ---------- */
+  async function planInner(src, tailSec, onProgress){
+    var diag={reason:null, container:null, video:null, audio:null};
+    function fail(r){ if(!diag.reason) diag.reason=r; return { plan:null, reason:diag.reason, info:diag }; }
+    var reader=makeReader(src);
+    var top=await walkTop(reader, src.size, onProgress);
+    if (!top) return fail("parse");
+    var ftyp=null, moov=null, mdats=[], hasMoof=false;
+    top.forEach(function(t){
+      if (t.type==="ftyp"&&!ftyp) ftyp=t;
+      else if (t.type==="moov"&&!moov) moov=t;
+      else if (t.type==="mdat") mdats.push(t);
+      else if (t.type==="moof") hasMoof=true;
+    });
+    if (!moov||!mdats.length) return fail("parse");
+    var moovBoxBytes=await reader.readExact(moov.start, moov.size);
+    var M=moovBoxBytes.subarray(moovBoxBytes.length===moov.size ? moov.header : 8);
+    var ftypBytes=ftyp ? await reader.readExact(ftyp.start, ftyp.size) : synthFtyp();
+    var majorBrand=ftypBytes.length>=12 ? TYPE(ftypBytes,8) : "";
+    diag.container = majorBrand==="qt  " ? "MOV (QuickTime)"
+                   : hasMoof ? "fragmented MP4 (fMP4)" : "MP4";
+    var plan;
+    if (hasMoof) plan=await planFragmented(src, reader, top, ftypBytes, M, mdats, tailSec, diag, onProgress);
+    else plan=planRegular(src, ftypBytes, M, mdats, tailSec, diag);
+    if (!plan) return { plan:null, reason:diag.reason||"parse", info:diag };
+    return { plan:plan, reason:null, info:diag };
+  }
+
+  function planPatch(src, tailSec, onProgress){
+    return planInner(src, tailSec, onProgress||null).catch(function(){
+      return { plan:null, reason:"parse", info:null };
+    });
+  }
+
+  return { planPatch:planPatch };
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var drop = $("drop"), input = $("fileInput"), filebar = $("filebar"),
+      preview = $("preview"), patchBtn = $("patchBtn"), opts = $("opts"),
+      progressWrap = $("progressWrap"), pFill = $("pFill"), pText = $("pText"),
+      pPct = $("pPct"), result = $("result"), resultList = $("resultList"),
+      dlBtn = $("dlBtn"), errorBox = $("errorBox"), sizeWarn = $("sizeWarn");
+
+  var file = null, meta = { w:0, h:0, dur:0 }, outUrl = null, busy = false;
+  var diagBox = $("diagBox"), diagLog = $("diagLog"),
+      esDot = $("esDot"), esText = $("esText"), engineRetry = $("engineRetry"),
+      engineWarn = $("engineWarn");
+  /* Select-time pre-analysis state: the chosen file's bytes and, when the
+     fast re-wrap can handle it, the already-built patch parts — so the
+     Patch click is instant. When it cannot, the engine download is
+     started (and warned about) at select time instead of after Patch. */
+  var fileBuf = null, prebuilt = null, prebuiltTail = "";
+
+  /* ---------- Dark / Light mode toggle ---------- */
+  var themeBtn = $("themeBtn");
+  function syncThemeBtn(){
+    var dark = document.documentElement.getAttribute("data-theme") === "dark";
+    themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+    themeBtn.setAttribute("aria-label", dark ? "Light Mode চালু করো" : "Dark Mode চালু করো");
+  }
+  themeBtn.addEventListener("click", function(){
+    var dark = document.documentElement.getAttribute("data-theme") === "dark";
+    document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+    syncThemeBtn();
+  });
+  syncThemeBtn();
+
+  /* ---------- Output settings ---------- */
+  var reencodeChk = $("reencodeChk"), resSel = $("resSel"), fpsSel = $("fpsSel"),
+      audioSel = $("audioSel"), tailSel = $("tailSel"), crfSel = $("crfSel"),
+      reencodeNote = $("reencodeNote");
+  function syncReencode(){
+    var on = reencodeChk.checked;
+    [resSel, fpsSel, crfSel].forEach(function(sel){ sel.disabled = !on; });
+    $("fieldRes").classList.toggle("off", !on);
+    $("fieldFps").classList.toggle("off", !on);
+    $("fieldCrf").classList.toggle("off", !on);
+    reencodeNote.hidden = on;
+    /* Re-encode is the one mode that needs the engine — start loading it
+       as soon as the user opts in. The default re-wrap never loads it. */
+    if (on) loadEngine().catch(function(){});
+    refreshPatchBtn();
+  }
+  reencodeChk.addEventListener("change", syncReencode);
+  $("resetBtn").addEventListener("click", function(){
+    reencodeChk.checked = false;
+    resSel.value = "2160"; fpsSel.value = "60"; audioSel.value = "320";
+    tailSel.value = "0.35"; crfSel.value = "16";
+    syncReencode();
+  });
+  syncReencode();
+  function getSettings(){
+    return {
+      reencode: reencodeChk.checked,
+      res: resSel.value, fps: fpsSel.value,
+      audio: audioSel.value, tail: tailSel.value, crf: crfSel.value
+    };
+  }
+
+  /* decorative waveform */
+  (function(){
+    var wave = $("wave"), heights = [38,55,42,70,88,60,45,78,95,66,52,84,58,40,72,90,63,48,80,57,44,69,86,61,50,36,28,20,14,10,8,8,8];
+    for (var i=0;i<heights.length;i++){
+      var b = document.createElement("i");
+      b.style.height = heights[i] + "%";
+      if (i >= heights.length-7) b.className = "tail";
+      wave.appendChild(b);
+    }
+  })();
+
+  function fmtSize(bytes){
+    if (!bytes && bytes!==0) return "—";
+    if (bytes < 1024*1024) return (bytes/1024).toFixed(0) + " KB";
+    return (bytes/(1024*1024)).toFixed(1) + " MB";
+  }
+  function fmtDur(s){
+    if (!isFinite(s) || s<=0) return "—";
+    var m = Math.floor(s/60), sec = Math.round(s%60);
+    return m + ":" + (sec<10?"0":"") + sec;
+  }
+  function showError(msg){
+    errorBox.textContent = msg;
+    errorBox.classList.add("show");
+  }
+  function clearError(){ errorBox.classList.remove("show"); errorBox.textContent=""; }
+
+  /* Why a file cannot use the fast JS re-wrap — shown to the user BEFORE
+     any engine download is relied on, never as a surprise mid-patch. */
+  var REWRAP_REASONS_BN = {
+    "frag-parse": "fragmented (স্ট্রিমিং) ফাইলের ভেতরের গঠনটা দ্রুত পদ্ধতির বাইরে",
+    "cenc": "ফাইলটা এনক্রিপ্টেড (DRM) — এই টুল দিয়ে প্যাচ হবে না",
+    "audio-format": "ফাইলের অডিওর বিবরণ (stsd) ঠিকমতো পড়া যাচ্ছে না",
+    "mdat": "ফাইলের ভেতরের গঠন দ্রুত পদ্ধতির বাইরে",
+    "tables": "ফাইলের স্যাম্পল-টেবিল গঠন দ্রুত পদ্ধতির বাইরে",
+    "parse": "ফাইলটা ঠিকমতো পড়া যাচ্ছে না"
+  };
+  /* The detected facts about the chosen file, in one line — shown in
+     the technical log and in the engine warning, so the user can read
+     the actual values back instead of anyone guessing the file type. */
+  function detectedLine(info){
+    if (!info) return "";
+    var bits=[];
+    if (info.container) bits.push("কনটেইনার: " + info.container);
+    if (info.video) bits.push("ভিডিও: " + info.video);
+    if (info.audio) bits.push("অডিও: " + info.audio);
+    return bits.join(" · ");
+  }
+  function logFileInfo(info){
+    var line = detectedLine(info);
+    if (line) pushLog("ফাইল যাচাই — " + line);
+  }
+  function showEngineWarn(reason, info){
+    var why = REWRAP_REASONS_BN[reason] || "এই ফাইলটা দ্রুত পদ্ধতিতে প্যাচ করা যাবে না";
+    var det = detectedLine(info);
+    engineWarn.textContent = "⏳ " + (det ? "তোমার ফাইল — " + det + "। " : "") + why +
+      " — তাই এই ফাইলের প্যাচে প্রসেসিং ইঞ্জিন (~31 MB) লাগবে। " +
+      "ডাউনলোড ব্যাকগ্রাউন্ডে শুরু হয়ে গেছে: ধীর নেটে (যেমন ~100 KB/s) ৫ মিনিটের বেশি লাগতে পারে। " +
+      "একবার নামলে ইঞ্জিনটা ব্রাউজারে সেভ থাকবে, পরের বার আর নামাতে হবে না। " +
+      "উপরের ইঞ্জিন-স্ট্যাটাসে ডাউনলোডের অগ্রগতি দেখা যাবে — ডাউনলোড শেষ হলে Patch বাটন চাপলেই বাকি কাজ হবে।";
+    engineWarn.classList.add("show");
+  }
+  function hideEngineWarn(){ engineWarn.classList.remove("show"); engineWarn.textContent = ""; }
+
+  function setFile(f){
+    clearError();
+    result.classList.remove("show");
+    $("outPreview").removeAttribute("src");
+    if (outUrl){ URL.revokeObjectURL(outUrl); outUrl = null; }
+    if (!f) return;
+    var okType = /mp4|mov|quicktime/i.test(f.type) || /\.(mp4|mov)$/i.test(f.name);
+    if (!okType){
+      showError("এই ফাইলটা MP4 বা MOV মনে হচ্ছে না। TikTok-এর জন্য MP4/MOV এক্সপোর্ট করে আবার চেষ্টা করো।");
+      return;
+    }
+    file = f;
+    $("fname").textContent = f.name;
+    $("specSize").textContent = fmtSize(f.size);
+    $("specType").textContent = /\.mov$/i.test(f.name) ? "MOV" : "MP4";
+    var url = URL.createObjectURL(f);
+    preview.src = url;
+    preview.onloadedmetadata = function(){
+      meta.w = preview.videoWidth; meta.h = preview.videoHeight; meta.dur = preview.duration;
+      $("specRes").textContent = meta.w ? (meta.w + "×" + meta.h) : "—";
+      $("specDur").textContent = fmtDur(meta.dur);
+    };
+    drop.style.display = "none";
+    filebar.classList.add("show");
+    opts.hidden = false;
+    refreshPatchBtn();
+    /* No engine nudge here: the default patch is the engine-free re-wrap.
+       The engine loads only if the user enables re-encode, or as a
+       fallback when a file cannot be re-wrapped. */
+    if (f.size > 300*1024*1024){
+      sizeWarn.textContent = "⚠️ ফাইলটা বড় (" + fmtSize(f.size) + ")। ব্রাউজারের মেমোরিতে প্রসেস হয় বলে ফোনে ধীর বা ব্যর্থ হতে পারে — কম্পিউটারে করলে বেশি নির্ভরযোগ্য হবে। তবু এখানেই চেষ্টা করতে পারো।";
+      sizeWarn.classList.add("show");
+    } else {
+      sizeWarn.classList.remove("show");
+    }
+    /* Pre-analysis, while the user is still reading the settings: run
+       the fast re-wrap NOW and keep its result, so pressing Patch is
+       instant. If this file cannot be re-wrapped, start the ~31 MB
+       engine download in the background right away and warn about it
+       up front — the field failure was pressing Patch and only then
+       discovering a multi-minute engine download that never finished,
+       so no output (and no download) was ever produced. */
+    prebuilt = null; prebuiltTail = ""; fileBuf = null;
+    hideEngineWarn();
+    if (!reencodeChk.checked){
+      var myFile = f;
+      window.WasimPatchCore.planPatch(f, parseFloat(tailSel.value), null).then(function(res){
+        if (file !== myFile || busy) return;
+        logFileInfo(res && res.info);
+        if (res && res.plan){
+          prebuilt = res.plan; prebuiltTail = tailSel.value;
+          pushLog(res.plan.keptCodec
+            ? "আগাম যাচাই ✓ — আসল অডিও (" + res.plan.keptCodec + ") হুবহু রেখে দ্রুত re-wrap পদ্ধতিতেই প্যাচ হবে, ইঞ্জিন লাগবে না"
+            : "আগাম যাচাই ✓ — এই ফাইল দ্রুত re-wrap পদ্ধতিতেই প্যাচ হবে, ইঞ্জিন লাগবে না");
+        } else {
+          var reason = (res && res.reason) || "parse";
+          pushLog("আগাম যাচাই: দ্রুত re-wrap হবে না (" + reason + ") — ইঞ্জিন ব্যাকগ্রাউন্ডে লোড শুরু হলো");
+          showEngineWarn(reason, res && res.info);
+          loadEngine().catch(function(){});
+        }
+      }, function(){});
+    }
+  }
+
+  drop.addEventListener("click", function(){ input.click(); });
+  drop.addEventListener("keydown", function(e){ if (e.key==="Enter"||e.key===" "){ e.preventDefault(); input.click(); } });
+  input.addEventListener("change", function(){ if (input.files[0]) setFile(input.files[0]); input.value=""; });
+  $("changeBtn").addEventListener("click", function(){ input.click(); });
+  ["dragenter","dragover"].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("drag"); }); });
+  ["dragleave","drop"].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove("drag"); }); });
+  drop.addEventListener("drop", function(e){
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) setFile(f);
+  });
+
+  function setStep(n, state){
+    var el = $("st"+n);
+    el.className = state;
+    if (state === "done") el.querySelector(".st").textContent = "✓";
+  }
+  var progressBase = "", patchStartedAt = 0, heartbeatTimer = null;
+  function renderProgressText(){
+    if (!progressBase) return;
+    var el = patchStartedAt ? Math.floor((Date.now() - patchStartedAt) / 1000) : 0;
+    pText.textContent = el >= 3
+      ? progressBase + " (" + el + " সেকেন্ড ধরে চলছে…)"
+      : progressBase;
+  }
+  function setProgress(ratio, text){
+    var pct = Math.max(0, Math.min(100, Math.round(ratio*100)));
+    pFill.style.width = pct + "%";
+    pPct.textContent = pct + "%";
+    if (text){ progressBase = text; renderProgressText(); }
+  }
+  /* Elapsed-time heartbeat: a slow-but-alive encode updates its text
+     every second, so it never looks frozen the way a bare % does. */
+  function startHeartbeat(){
+    patchStartedAt = Date.now();
+    if (heartbeatTimer) clearInterval(heartbeatTimer);
+    heartbeatTimer = setInterval(renderProgressText, 1000);
+  }
+  function stopHeartbeat(){
+    if (heartbeatTimer) clearInterval(heartbeatTimer);
+    heartbeatTimer = null; patchStartedAt = 0;
+  }
+
+  /* ---------- Processing engine (ffmpeg.wasm 0.12, single-thread core) ----------
+     Why this stack: the old @ffmpeg/core 0.11.0 is a multi-thread build whose
+     WebAssembly.Memory is created with shared:true — it cannot even start in
+     a browser without SharedArrayBuffer (cross-origin isolation), which this
+     statically hosted page does not have, so load() failed on phones while
+     the same code worked in Node (where SAB always exists). The 0.12
+     @ffmpeg/core is a true single-thread build — zero SharedArrayBuffer use.
+     The library AND the core are both self-hosted under assets/: the
+     library spawns its worker relative to its own URL (browsers block
+     cross-origin workers), and the core js/wasm are fetched from this
+     same origin only. There is no CDN fallback — the site is fully
+     self-contained and deploys unchanged to any static host. */
+  /* The engine core ships INSIDE this site (assets/ffmpeg-core.js +
+     assets/ffmpeg-core.wasm, same @ffmpeg/core 0.12.6 build) and is
+     loaded from the page's own origin only — no external server is
+     involved at all, which removes the failure mode where unpkg /
+     jsDelivr were unreachable or stalled on a slow connection or in
+     an in-app webview. The bytes land in the Cache API (see
+     fetchToBlobURL), so this download happens once ever per browser,
+     not once per patch. On hosts where the single 32 MB wasm cannot
+     be uploaded (GitHub's web UI caps files at 25 MiB), the repo
+     carries ffmpeg-core.wasm.part1/.part2 instead and fetchWasmBlobURL
+     reassembles them — see the WASM section below. */
+  var CDNS = [
+    { name: "এই সাইট (same-origin)", core: "assets" }
+  ];
+  var ffmpeg = null, engineReady = false, engineFailed = false,
+      engineStarted = false, engineLoading = null;
+  /* Last time the running exec produced a progress or log event. The
+     stall watchdog in runAttempt() watches this: ffmpeg.wasm reports
+     nothing when its worker dies, so silence is the only stall signal. */
+  var execActivityAt = 0;
+
+  /* Diagnostic log: ffmpeg's own log lines plus the page's step markers.
+     Shown on the page so a failure screenshot identifies the exact step. */
+  var logLines = [];
+  function pushLog(line){
+    if (line == null) return;
+    logLines.push(String(line));
+    if (logLines.length > 80) logLines.splice(0, logLines.length - 80);
+    diagLog.textContent = logLines.join("\n");
+    diagLog.scrollTop = diagLog.scrollHeight;
+  }
+
+  function setEngineStatus(state, text){
+    esDot.className = "es-dot " + state;
+    esText.textContent = text;
+    engineRetry.hidden = state !== "bad";
+  }
+  function refreshPatchBtn(){
+    if (busy) return;
+    if (!file){
+      patchBtn.disabled = true;
+      patchBtn.textContent = "আগে একটা ভিডিও বেছে নাও";
+    } else if (reencodeChk.checked && !engineReady){
+      /* Only re-encode mode needs the ~31 MB engine. The default re-wrap
+         patch runs engine-free, so its button stays live. */
+      patchBtn.disabled = true;
+      patchBtn.textContent = engineFailed
+        ? "ইঞ্জিন লোড হয়নি — উপরে আবার চেষ্টা করো"
+        : "⏳ ইঞ্জিন লোড হচ্ছে — একটু অপেক্ষা করো";
+    } else {
+      patchBtn.disabled = false;
+      patchBtn.textContent = "▶ Start Patching — প্যাচ শুরু করো";
+    }
+  }
+  engineRetry.addEventListener("click", function(){ loadEngine().catch(function(){}); });
+
+  /* The engine core (~31 MB) is stored in the Cache API after the first
+     successful download, so it is fetched from the network only once
+     ever — later visits and later patches load it from the browser's
+     own storage in seconds, even on a slow connection. Where Cache
+     Storage is unavailable (some in-app webviews / content:// origins)
+     every step degrades silently to a plain network fetch. */
+  var ENGINE_CACHE = "wasim-ffmpeg-core-v1";
+  function openEngineCache(){
+    if (!("caches" in window)) return Promise.resolve(null);
+    return caches.open(ENGINE_CACHE).then(function(c){ return c; }, function(){ return null; });
+  }
+  function storeInCache(cache, url, blob){
+    if (!cache) return;
+    try {
+      cache.put(url, new Response(blob, { headers: { "Content-Type": blob.type } }))
+        .then(function(){}, function(){});
+    } catch(e){}
+  }
+
+  /* fetch -> Blob, streaming the body so the big wasm download can
+     report progress. Assembles chunks into one Blob, which also works on
+     chunked responses where response.blob() can fail. Throws an error
+     naming the exact URL (with .status when the server answered), so a
+     failure screenshot is diagnosable from the log alone. */
+  function fetchBlobNetwork(url, mime, onProgress){
+    return fetch(url).then(function(r){
+      if (!r.ok){
+        var e = new Error("engine-download-" + r.status + " @ " + url);
+        e.status = r.status;
+        throw e;
+      }
+      var total = parseInt(r.headers.get("Content-Length") || "0", 10);
+      if (!r.body || !r.body.getReader || !total){
+        return r.arrayBuffer().then(function(buf){
+          if (onProgress) onProgress(buf.byteLength, buf.byteLength);
+          return new Blob([buf], { type: mime });
+        });
+      }
+      var reader = r.body.getReader(), chunks = [], got = 0;
+      function pump(){
+        return reader.read().then(function(res){
+          if (res.done) return;
+          chunks.push(res.value); got += res.value.length;
+          if (onProgress) onProgress(got, total);
+          return pump();
+        });
+      }
+      return pump().then(function(){
+        return new Blob(chunks, { type: mime });
+      });
+    });
+  }
+  /* Cache-aware fetch -> Blob: Cache API first, network second, and a
+     successful network fetch is stored back into the cache. */
+  function fetchBlobCached(url, mime, onProgress){
+    return openEngineCache().then(function(cache){
+      if (cache){
+        return cache.match(url).then(function(hit){
+          if (hit){
+            return hit.blob().then(function(b){
+              pushLog("ইঞ্জিন ফাইল ক্যাশ থেকে পাওয়া গেছে — ডাউনলোড লাগেনি (" +
+                      url.split("/").pop() + ", " + (b.size / 1048576).toFixed(1) + " MB)");
+              if (onProgress) onProgress(b.size, b.size);
+              return b;
+            });
+          }
+          return fromNetwork(cache);
+        }, function(){ return fromNetwork(null); });
+      }
+      return fromNetwork(null);
+    });
+    function fromNetwork(cache){
+      return fetchBlobNetwork(url, mime, onProgress).then(function(blob){
+        storeInCache(cache, url, blob);
+        return blob;
+      }).catch(function(e){
+        if (e && / @ /.test(String(e.message || ""))) throw e;
+        throw new Error("engine-fetch-failed @ " + url + ": " + (e && e.message ? e.message : e));
+      });
+    }
+  }
+  function fetchToBlobURL(url, mime, onProgress){
+    return fetchBlobCached(url, mime, onProgress).then(function(blob){
+      return URL.createObjectURL(blob);
+    });
+  }
+
+  /* ---------- WASM: single file first, split parts as fallback ----------
+     ffmpeg-core.wasm is 32,129,114 bytes (~30.6 MiB) — over GitHub's
+     25 MiB web-upload limit, so the GitHub repo (for Render) carries it
+     as two part files instead, each 16,064,557 bytes:
+       assets/ffmpeg-core.wasm.part1 + assets/ffmpeg-core.wasm.part2
+     The loader first tries the single file exactly as before (the live
+     Muse hosting has it, so nothing changes there). Only when that
+     fetch fails — e.g. a 404 on the Render/GitHub deployment where the
+     single file was never uploaded — does it fetch the two parts in
+     order, concatenate them into one Blob, cache the assembled blob
+     under the single-file URL, and hand its blob URL to the engine as
+     wasmURL. The parts are plain byte ranges of the original file:
+     part1 is bytes [0, 16064557), part2 is the rest, in that order. */
+  var WASM_SINGLE = "ffmpeg-core.wasm";
+  var WASM_PARTS = ["ffmpeg-core.wasm.part1", "ffmpeg-core.wasm.part2"];
+  var WASM_TOTAL = 32129114;
+  function fetchWasmBlobURL(coreBase, onProgress){
+    var assembledUrl = coreBase + "/" + WASM_SINGLE;
+    return openEngineCache().then(function(cache){
+      if (cache){
+        return cache.match(assembledUrl).then(function(hit){
+          if (hit){
+            return hit.blob().then(function(b){
+              pushLog("ইঞ্জিন ফাইল ক্যাশ থেকে পাওয়া গেছে — ডাউনলোড লাগেনি (" +
+                      WASM_SINGLE + ", " + (b.size / 1048576).toFixed(1) + " MB)");
+              if (onProgress) onProgress(b.size, b.size);
+              return URL.createObjectURL(b);
+            });
+          }
+          return fromNetwork(cache);
+        }, function(){ return fromNetwork(null); });
+      }
+      return fromNetwork(null);
+    });
+    function fromNetwork(cache){
+      return fetchBlobNetwork(assembledUrl, "application/wasm", onProgress)
+      .then(function(blob){
+        storeInCache(cache, assembledUrl, blob);
+        return URL.createObjectURL(blob);
+      })
+      .catch(function(singleErr){
+        pushLog("একক " + WASM_SINGLE + " পাওয়া যায়নি (" +
+                (singleErr && singleErr.message ? singleErr.message : singleErr) +
+                ") — ভাগ করা ফাইল (part1 + part2) দিয়ে চেষ্টা হচ্ছে");
+        return fetchParts(cache, singleErr);
+      });
+    }
+    function fetchParts(cache, singleErr){
+      var blobs = [], gotBase = 0, chain = Promise.resolve();
+      WASM_PARTS.forEach(function(part){
+        chain = chain.then(function(){
+          var partUrl = coreBase + "/" + part, base = gotBase;
+          return fetchBlobNetwork(partUrl, "application/octet-stream", function(got){
+            if (onProgress) onProgress(base + got, WASM_TOTAL);
+          }).then(function(b){
+            blobs.push(b); gotBase += b.size;
+            if (onProgress) onProgress(gotBase, WASM_TOTAL);
+          });
+        });
+      });
+      return chain.then(function(){
+        var blob = new Blob(blobs, { type: "application/wasm" });
+        if (blob.size !== WASM_TOTAL)
+          throw new Error("engine-wasm-size-mismatch @ " + assembledUrl +
+                          ": parts মিলিয়ে " + blob.size + " bytes, আশা করা হয়েছিল " + WASM_TOTAL);
+        pushLog("WASM-এর দুই ভাগ জোড়া দেওয়া হয়েছে ✓ (" +
+                (blob.size / 1048576).toFixed(1) + " MB)");
+        storeInCache(cache, assembledUrl, blob);
+        return URL.createObjectURL(blob);
+      }).catch(function(e){
+        if (e && / @ /.test(String(e.message || ""))) throw e;
+        throw new Error("engine-fetch-failed @ " + assembledUrl + " (parts): " +
+                        (e && e.message ? e.message : e) +
+                        " | single-file: " + (singleErr && singleErr.message ? singleErr.message : singleErr));
+      });
+    }
+  }
+  function withTimeout(promise, ms, label){
+    return Promise.race([promise, new Promise(function(_, rej){
+      setTimeout(function(){ rej(new Error("timeout-" + label)); }, ms);
+    })]);
+  }
+
+  function loadEngine(){
+    if (engineReady && ffmpeg) return Promise.resolve(ffmpeg);
+    if (engineLoading) return engineLoading;
+    engineFailed = false;
+    engineStarted = true;
+    setEngineStatus("loading", "প্রসেসিং ইঞ্জিন লোড হচ্ছে…");
+    refreshPatchBtn();
+    function attempt(i, lastErr){
+      if (i >= CDNS.length)
+        throw new Error("engine-all-sources-failed — শেষ এরর: " + (lastErr || "অজানা"));
+      var cdn = CDNS[i], inst = null;
+      pushLog("ইঞ্জিন লোডের চেষ্টা " + (i + 1) + " — উৎস: " + cdn.name + " (" + cdn.core + ")");
+      return Promise.resolve().then(function(){
+        if (!window.FFmpegWASM) throw new Error("engine-lib-missing: assets/ffmpeg.js লোড হয়নি");
+        inst = new window.FFmpegWASM.FFmpeg();
+        inst.on("log", function(e){ execActivityAt = Date.now(); pushLog(e.message); });
+        inst.on("progress", function(e){
+          if (busy && e && isFinite(e.progress)){
+            execActivityAt = Date.now();
+            setProgress(0.15 + Math.max(0, Math.min(1, e.progress)) * 0.8,
+                        "প্যাচ হচ্ছে… ভিডিওর দৈর্ঘ্য অনুযায়ী সময় লাগতে পারে");
+          }
+        });
+        /* Fetch the core script and the wasm in parallel — the old chain
+           waited for one before starting the other, wasting time. */
+        var dlStart = Date.now();
+        return Promise.all([
+          fetchToBlobURL(cdn.core + "/ffmpeg-core.js", "text/javascript"),
+          fetchWasmBlobURL(cdn.core,
+            function(got, total){
+              /* Live ETA from the measured download rate, so a slow
+                 connection shows "about N more minutes" instead of a
+                 bare creeping % that looks stuck. */
+              var etaTxt = "";
+              var elSec = (Date.now() - dlStart) / 1000;
+              if (total && got > 0 && got < total && elSec > 5){
+                var eta = Math.round((total - got) / (got / elSec));
+                if (eta >= 20) etaTxt = " · আনুমানিক আরও " +
+                  (eta >= 90 ? Math.round(eta / 60) + " মিনিট" : eta + " সেকেন্ড");
+              }
+              setEngineStatus("loading",
+                "প্রসেসিং ইঞ্জিন ডাউনলোড হচ্ছে… " + (got / 1048576).toFixed(1) +
+                " / " + (total / 1048576).toFixed(1) + " MB (সার্ভার: " + cdn.name + ")" + etaTxt);
+              /* While a patch is waiting on this download, show the
+                 download in the progress bar too — the status line sits
+                 above the patch button and is easy to miss, which made
+                 the bar look frozen at a low %. */
+              if (busy && total)
+                setProgress(0.08 + 0.06 * (got / total),
+                  "প্রসেসিং ইঞ্জিন ডাউনলোড হচ্ছে… " + (got / 1048576).toFixed(1) +
+                  " / " + (total / 1048576).toFixed(1) + " MB" + etaTxt);
+            })
+        ]).then(function(urls){
+          /* No classWorkerURL on purpose: the class then spawns its
+             classic worker relative to the library script itself —
+             which is self-hosted under assets/, hence same-origin,
+             the combination verified in-browser. */
+          return inst.load({ coreURL: urls[0], wasmURL: urls[1] }).then(function(){}, function(e){
+            throw new Error("engine-init-failed @ " + cdn.core + "/ffmpeg-core.wasm: " +
+                            (e && e.message ? e.message : e));
+          });
+        });
+      }).then(function(){
+        ffmpeg = inst; engineReady = true;
+        pushLog("ইঞ্জিন তৈরি ✓ (উৎস: " + cdn.name + ")");
+        setEngineStatus("ok", "প্রসেসিং ইঞ্জিন তৈরি ✓");
+        refreshPatchBtn();
+        return inst;
+      }).catch(function(err){
+        pushLog("ইঞ্জিন লোড ব্যর্থ (" + cdn.name + "): " +
+                (err && err.message ? err.message : err));
+        if (inst){ try { inst.terminate(); } catch(e){} }
+        return attempt(i + 1, err && err.message ? err.message : String(err));
+      });
+    }
+    engineLoading = withTimeout(attempt(0, null), 300000, "engine-load")
+    .catch(function(err){
+      engineFailed = true; engineLoading = null;
+      setEngineStatus("bad", "প্রসেসিং ইঞ্জিন লোড হয়নি — ইন্টারনেট সংযোগ চেক করে আবার চেষ্টা করো।");
+      refreshPatchBtn();
+      throw err;
+    });
+    return engineLoading;
+  }
+
+  /* Terminate the current engine instance and forget it, so the next
+     loadEngine() builds a fresh worker. Used when an exec times out or
+     the stall watchdog fires: a wedged ffmpeg.wasm worker never
+     recovers on its own, and its pending exec promise never settles. */
+  function killEngine(reason){
+    pushLog("ইঞ্জিন থামানো হলো (" + reason + ")");
+    if (ffmpeg){ try { ffmpeg.terminate(); } catch(e){} }
+    ffmpeg = null; engineReady = false; engineLoading = null;
+    setEngineStatus("bad", "প্রসেসিং ইঞ্জিন থেমে গেছে — আবার লোড করে চেষ্টা করা হবে।");
+  }
+
+  function friendlyError(err){
+    var m = (err && err.message) ? String(err.message) : "";
+    if (/engine|script-load|timeout-engine/i.test(m))
+      return "প্রসেসিং ইঞ্জিন লোড করা যায়নি — ইন্টারনেট সংযোগটা চেক করে পেজটা রিলোড দিয়ে আবার চেষ্টা করো। ধীর নেটে প্রথমবার ~31 MB ডাউনলোড হতে সময় লাগতে পারে।" +
+             (m ? " (কারিগরি বিবরণ: " + m + ")" : "");
+    if (/timeout-exec|stall-exec/i.test(m))
+      return "প্রসেসিং মাঝপথে আটকে গেছে বা অনেক বেশি সময় লেগেছে — পেজটা রিলোড দিয়ে আবার চেষ্টা করো, না হলে ছোট ফাইল দিয়ে বা কম্পিউটারের ব্রাউজারে করো।";
+    if (/memory|out of bounds|abort|allocation|Array buffer allocation/i.test(m))
+      return "ব্রাউজারের মেমোরি শেষ হয়ে গেছে — ছোট ফাইল দিয়ে বা কম্পিউটারের ব্রাউজারে চেষ্টা করো।";
+    return "প্রসেসিং ব্যর্থ হয়েছে — আরেকবার চেষ্টা করো, না হলে ছোট ফাইল দিয়ে বা কম্পিউটারের ব্রাউজারে চেষ্টা করো।";
+  }
+
+  /* Command builder. Two video modes:
+     - re-encode OFF (default, Brody-style): the video stream is stream-copied
+       into a fresh MP4 (re-wrap) — only the audio is encoded, to append the
+       silent tail and add the second track. Fast and light enough for a phone.
+     - re-encode ON (opt-in): video filters live inside the same
+       -filter_complex graph as the audio; the fps cap is a plain number
+       (an earlier build fed an fps expression the old core could not parse,
+       which silently produced empty outputs). */
+  function buildArgs(s, inName, outName, withAudio){
+    var args = ["-y", "-i", inName];
+    var durKnown = isFinite(meta.dur) && meta.dur > 0;
+    if (!withAudio){
+      /* Source has no audio track: feed a silent track of video length + tail */
+      var silDur = durKnown ? (meta.dur + parseFloat(s.tail)).toFixed(3) : "600";
+      args = args.concat(["-f", "lavfi", "-t", silDur, "-i",
+                          "anullsrc=channel_layout=stereo:sample_rate=48000"]);
+    }
+    var fc = [];
+    var vMap = "0:v:0";
+    if (s.reencode){
+      var vf = [];
+      if (s.res !== "original") vf.push("scale=-2:min(" + s.res + "\\,ih)");
+      if (s.fps !== "keep") vf.push("fps=" + s.fps);
+      if (vf.length){ fc.push("[0:v]" + vf.join(",") + "[vout]"); vMap = "[vout]"; }
+    }
+    if (withAudio) fc.push("[0:a]apad=pad_dur=" + s.tail + "[aout]");
+    if (fc.length) args = args.concat(["-filter_complex", fc.join(";")]);
+    args = args.concat(["-map", vMap,
+                        "-map", withAudio ? "[aout]" : "1:a:0",
+                        "-map", withAudio ? "0:a:0" : "1:a:0"]);
+    if (s.reencode){
+      args = args.concat(["-c:v", "libx264", "-preset", "veryfast", "-crf", String(s.crf),
+                          "-pix_fmt", "yuv420p"]);
+    } else {
+      args = args.concat(["-c:v", "copy"]);
+    }
+    /* No +faststart: its second pass rewrites the whole file inside the
+       wasm memory, which doubles peak memory and time on a phone — and
+       TikTok does not need the moov atom at the front. */
+    args = args.concat(["-c:a", "aac", "-b:a", s.audio + "k", "-ar", "48000"]);
+    if (!withAudio && !durKnown) args.push("-shortest");
+    args.push(outName);
+    return args;
+  }
+
+  /* The container re-wrap planner (regular + fragmented MP4) lives in
+     the WasimPatchCore script block above: it parses only the file's
+     headers and builds the patched MP4 as Blob parts that reference
+     the source file's byte ranges, so it is fast and light at any
+     file size, and the download is ready the moment it finishes. */
+
+  /* ---------- Shared patch UI helpers ---------- */
+  function beginPatchUI(s){
+    busy = true; clearError();
+    result.classList.remove("show");
+    diagBox.hidden = false;
+    patchBtn.disabled = true;
+    patchBtn.textContent = "প্যাচ হচ্ছে…";
+    progressWrap.classList.add("show");
+    setStep(1,"doing"); setStep(2,""); setStep(3,"");
+    $("st1").querySelector(".st").textContent = "1";
+    $("st2").querySelector(".st").textContent = "2";
+    $("st3").querySelector(".st").textContent = "3";
+    $("st2Text").textContent = "Silent-tail (+" + s.tail + "s) ও দ্বিতীয় অডিও ট্র্যাক যোগ হচ্ছে";
+    setProgress(0.05, "ফাইল প্রস্তুত হচ্ছে…");
+    startHeartbeat();
+  }
+  function completePatch(blob, items){
+    stopHeartbeat();
+    outUrl = URL.createObjectURL(blob);
+    var base = file.name.replace(/\.[^.]+$/, "");
+    dlBtn.href = outUrl;
+    dlBtn.setAttribute("download", base + "_patched_WASIM360.mp4");
+    /* Download fallbacks for webviews that block blob-anchor downloads:
+       the same blob URL feeds an inline preview (long-press to save)
+       and an open-in-new-tab link. */
+    $("outPreview").src = outUrl;
+    $("openBtn").href = outUrl;
+    $("sizeOrig").textContent = fmtSize(file.size);
+    $("sizeNew").textContent = fmtSize(blob.size);
+    resultList.innerHTML = "";
+    items.forEach(function(t){
+      var li = document.createElement("li"); li.textContent = t; resultList.appendChild(li);
+    });
+    pushLog("প্যাচ সফল ✓ আউটপুট " + fmtSize(blob.size));
+    setStep(2,"done"); setStep(3,"done");
+    setProgress(1, "হয়ে গেছে!");
+    result.classList.add("show");
+    result.scrollIntoView({ behavior:"smooth", block:"nearest" });
+  }
+  /* Shared success path for the JS re-wrap (used both for a result
+     pre-built at file-select time and one built at Patch time). */
+  function finishRewrap(r, s){
+    setStep(1,"done"); setStep(2,"doing");
+    var blob = new Blob(r.parts, { type: "video/mp4" });
+    if (r.keptCodec){
+      completePatch(blob, [
+        "আসল অডিও (" + r.keptCodec + ") হুবহু কপি — একদম বদলায়নি",
+        "Silent-tail (+" + s.tail + "s) যোগ হয়েছে নতুন silent AAC ট্র্যাকে · মোট অডিও ট্র্যাক: 2টি",
+        "ভিডিও হুবহু কপি — দ্রুত re-wrap প্যাচ (FFmpeg ইঞ্জিন লাগেনি, সাথে সাথে হয়েছে)"
+      ]);
+    } else if (r.noAudioSource){
+      completePatch(blob, [
+        "আসলে কোনো অডিও ছিল না — নতুন silent AAC ট্র্যাক তৈরি করে যোগ হয়েছে (পুরো ভিডিও + " + s.tail + "s)",
+        "মোট অডিও ট্র্যাক: 2টি · silent AAC 48 kHz stereo",
+        "ভিডিও হুবহু কপি — দ্রুত re-wrap প্যাচ (FFmpeg ইঞ্জিন লাগেনি, সাথে সাথে হয়েছে)"
+      ]);
+    } else if (r.mode === "frag"){
+      completePatch(blob, [
+        "Fragmented (স্ট্রিমিং) MP4 ছিল — সাধারণ MP4-এ সাজিয়ে প্যাচ হয়েছে",
+        "Silent-tail যোগ হয়েছে: +" + s.tail + " সেকেন্ড নীরবতা (আসল silent অডিও ফ্রেম)",
+        "মোট অডিও ট্র্যাক: 2টি · অডিও হুবহু কপি (আসল AAC স্ট্রিম)",
+        "ভিডিও হুবহু কপি — দ্রুত re-wrap প্যাচ (FFmpeg ইঞ্জিন লাগেনি, সাথে সাথে হয়েছে)"
+      ]);
+    } else {
+      completePatch(blob, [
+        "Silent-tail যোগ হয়েছে: +" + s.tail + " সেকেন্ড নীরবতা (আসল silent অডিও ফ্রেম)",
+        "মোট অডিও ট্র্যাক: 2টি · অডিও হুবহু কপি (আসল AAC স্ট্রিম)",
+        "ভিডিও হুবহু কপি — দ্রুত re-wrap প্যাচ (FFmpeg ইঞ্জিন লাগেনি, সাথে সাথে হয়েছে)"
+      ]);
+    }
+  }
+
+  function failPatch(err){
+    stopHeartbeat();
+    pushLog("প্যাচ ব্যর্থ: " + (err && err.message ? err.message : err));
+    setStep(1,""); setStep(2,"");
+    setProgress(0, "");
+    progressWrap.classList.remove("show");
+    diagBox.hidden = false;
+    showError("প্যাচ করা যায়নি। " + friendlyError(err) + " কোন ধাপে আটকেছে তা নিচের কারিগরি লগে দেখা যাবে।");
+  }
+  function endBusy(){
+    stopHeartbeat();
+    busy = false;
+    if (file && (engineReady || !reencodeChk.checked)){
+      patchBtn.disabled = false;
+      patchBtn.textContent = "▶ Start Patching — আবার প্যাচ করো";
+    } else {
+      refreshPatchBtn();
+    }
+  }
+
+  /* FFmpeg engine patch — used for re-encode mode, and as the fallback
+     for files the fast re-wrap does not support. Assumes the engine is
+     loaded and beginPatchUI() has already run. */
+  function runEnginePatch(s){
+    var usedSettings = null, engineDied = false, inputBuf = null;
+    var ext = /\.mov$/i.test(file.name) ? "mov" : "mp4";
+    var inName = "input." + ext, outName = "output.mp4";
+    pushLog("FFmpeg ইঞ্জিন দিয়ে প্যাচ — মোড: " + (s.reencode ? "রি-এনকোড" : "কপি (re-wrap)"));
+
+    /* The input lives in the engine worker's memory, so after a reload
+       it has to be written again before any attempt can run. */
+    function writeInput(){
+      return ffmpeg.writeFile(inName, new Uint8Array(inputBuf));
+    }
+
+    /* One attempt. exec() resolves with an exit code even when the
+       conversion failed, leaving a missing or 0-byte output behind — so
+       success means exit code 0 AND a non-empty output file. */
+    function runAttempt(settings, withAudio, idx){
+      var inst = ffmpeg;
+      if (!inst) return Promise.resolve(null);
+      var args = buildArgs(settings, inName, outName, withAudio);
+      pushLog("চেষ্টা " + idx + " (re-encode=" + settings.reencode + ", audio=" +
+              (withAudio ? "source" : "generated-silent") + "): ffmpeg " + args.join(" "));
+      execActivityAt = Date.now();
+      /* Stall watchdog. When the ffmpeg.wasm worker dies on a phone
+         (memory pressure — input and output both live in wasm memory)
+         or an encode wedges, exec() never settles and nothing reports
+         an error: the progress bar just freezes, which is exactly the
+         "climbed slowly to 22%, then nothing" report. If neither a
+         progress nor a log event arrives for 45 s, declare the attempt
+         stalled so the chain can kill and reload the engine and fall
+         back to the fast copy mode instead of hanging until the
+         10-minute exec timeout. */
+      var wdTimer = null;
+      var stall = new Promise(function(_, rej){
+        wdTimer = setInterval(function(){
+          if (Date.now() - execActivityAt > 45000) rej(new Error("stall-exec"));
+        }, 4000);
+      });
+      var del = inst.deleteFile(outName).then(function(){}, function(){});
+      return del.then(function(){
+        return Promise.race([ withTimeout(inst.exec(args), 600000, "exec"), stall ]);
+      }).then(function(code){
+        clearInterval(wdTimer);
+        pushLog("চেষ্টা " + idx + " শেষ — exit code " + code);
+        if (code !== 0) return null;
+        return inst.readFile(outName).then(function(d){
+          pushLog("চেষ্টা " + idx + " আউটপুট: " + (d ? d.length : 0) + " বাইট");
+          return (d && d.length) ? d : null;
+        }, function(){ return null; });
+      }, function(err){
+        clearInterval(wdTimer);
+        pushLog("চেষ্টা " + idx + " এরর: " + (err && err.message ? err.message : err));
+        if (err && /timeout-exec|stall-exec/.test(String(err.message || ""))){
+          engineDied = true;
+          killEngine(err.message);
+        }
+        return null;
+      });
+    }
+
+    var bufP = fileBuf ? Promise.resolve(fileBuf) : file.arrayBuffer();
+    return bufP.then(function(buf){
+      inputBuf = buf;
+      return writeInput();
+    }).then(function(){
+      /* Attempt chain. The first attempt is the mode the user picked,
+         and a stream-copy attempt NEVER escalates into a libx264
+         re-encode: the old chain flipped copy → re-encode when the copy
+         failed, silently putting the phone on the slowest possible
+         path, whose progress creeps for many minutes and looks frozen.
+         Re-encode is attempted only when the user turned it on; if it
+         fails or stalls, the chain falls DOWN to the fast copy modes.
+         When an attempt kills the engine (stall/timeout), the engine
+         is reloaded (up to twice) and the input re-written, so the
+         next cheaper mode still gets a fair chance on a fresh worker;
+         a stalled re-encode is not retried — the chain moves on. */
+      var modes = s.reencode
+        ? [ { reencode: true,  withAudio: true },
+            { reencode: false, withAudio: true },
+            { reencode: false, withAudio: false } ]
+        : [ { reencode: false, withAudio: true },
+            { reencode: false, withAudio: false } ];
+      var reloads = 0;
+      function next(i){
+        if (i >= modes.length) return Promise.resolve(null);
+        var st = Object.assign({}, s, { reencode: modes[i].reencode });
+        return runAttempt(st, modes[i].withAudio, i + 1).then(function(d){
+          if (d){ usedSettings = st; return d; }
+          if (engineDied){
+            if (reloads >= 2) return null;
+            reloads++; engineDied = false;
+            pushLog("ইঞ্জিন নতুন করে লোড হচ্ছে (রিলোড " + reloads + ")…");
+            var resume = modes[i].reencode ? i + 1 : i;
+            return loadEngine().then(writeInput).then(function(){
+              return next(resume);
+            }, function(){ return null; });
+          }
+          return next(i + 1);
+        });
+      }
+      return next(0);
+    }).then(function(data){
+      if (!data){
+        if (engineDied) throw new Error("timeout-exec");
+        throw new Error("empty-output");
+      }
+      var blob = new Blob([data], { type: "video/mp4" });
+      var u = usedSettings || s;
+      var resLabel = resSel.options[resSel.selectedIndex].text;
+      var items = [
+        "Silent-tail যোগ হয়েছে: +" + u.tail + " সেকেন্ড নীরবতা",
+        "মোট অডিও ট্র্যাক: 2টি · AAC " + u.audio + " kbps",
+        u.reencode
+          ? "ভিডিও রি-এনকোড হয়েছে — " + resLabel + (u.fps !== "keep" ? ", সর্বোচ্চ " + u.fps + " fps" : "")
+          : "ভিডিও হুবহু কপি (রি-এনকোড ছাড়া) — দ্রুত re-wrap প্যাচ"
+      ];
+      if (s.reencode && !u.reencode)
+        items.push("এই ডিভাইসে রি-এনকোড সম্পন্ন হয়নি বলে কপি মোডে প্যাচ করা হয়েছে।");
+      completePatch(blob, items);
+      if (ffmpeg){
+        ffmpeg.deleteFile(inName).then(function(){}, function(){});
+        ffmpeg.deleteFile(outName).then(function(){}, function(){});
+      }
+    }).catch(function(err){
+      failPatch(err);
+    }).then(function(){
+      endBusy();
+    });
+  }
+
+  patchBtn.addEventListener("click", function(){
+    if (!file || busy) return;
+    var s = getSettings();
+    if (s.reencode){
+      if (!engineReady) return;
+      beginPatchUI(s);
+      $("st1Text").textContent = "প্রসেসিং ইঞ্জিন তৈরি ✓";
+      setStep(1,"done"); setStep(2,"doing");
+      pushLog("প্যাচ শুরু — ফাইল: " + file.name + " (" + fmtSize(file.size) + ")");
+      runEnginePatch(s);
+      return;
+    }
+    /* Default path: fast container re-wrap in pure JavaScript — no
+       ~31 MB engine download, no re-encode, and the media bytes are
+       never copied through memory (the output Blob references ranges
+       of the original file), so even a several-hundred-MB file — or a
+       fragmented (streaming) MP4, which is flattened to a regular
+       MP4 — patches in about a second and the download is ready the
+       moment it completes. */
+    beginPatchUI(s);
+    $("st1Text").textContent = "দ্রুত re-wrap — ইঞ্জিন ছাড়াই কনটেইনার প্যাচ";
+    pushLog("প্যাচ শুরু — ফাইল: " + file.name + " (" + fmtSize(file.size) + "), মোড: দ্রুত re-wrap (ইঞ্জিন ছাড়া)");
+    /* Fastest case: the plan was already built when the file was
+       chosen (same tail setting) — the click is then instant. */
+    if (prebuilt && prebuiltTail === s.tail){
+      pushLog("আগাম তৈরি re-wrap ফলাফল ব্যবহার হচ্ছে — নতুন করে হিসাব লাগেনি");
+      setProgress(0.9, "Re-wrap তৈরি — ডাউনলোডের জন্য সাজানো হচ্ছে…");
+      finishRewrap(prebuilt, s);
+      endBusy();
+      return;
+    }
+    setProgress(0.1, "ফাইলের গঠন পড়া হচ্ছে…");
+    window.WasimPatchCore.planPatch(file, parseFloat(s.tail), function(frac, phase){
+      if (phase === "fragments") setProgress(0.15 + frac * 0.6, "Fragment পড়া হচ্ছে…");
+      else if (phase === "build") setProgress(0.8 + frac * 0.15, "নতুন কনটেইনার সাজানো হচ্ছে…");
+      else setProgress(0.05 + frac * 0.1, "ফাইলের গঠন পড়া হচ্ছে…");
+    }).then(function(res){
+      logFileInfo(res && res.info);
+      if (res && res.plan){
+        finishRewrap(res.plan, s);
+        return;
+      }
+      /* Only now — with the reason known — fall back to the engine,
+         and say so on the page (the select-time warning normally
+         covered this; this covers settings changed after analysis). */
+      var reason = (res && res.reason) || "parse";
+      pushLog("এই ফাইলে দ্রুত re-wrap হলো না (" + reason + ") — FFmpeg ইঞ্জিন দিয়ে চেষ্টা হচ্ছে");
+      showEngineWarn(reason, res && res.info);
+      $("st1Text").textContent = "প্রসেসিং ইঞ্জিন লোড হচ্ছে (প্রথমবার ~31 MB ডাউনলোড হতে পারে)";
+      setProgress(0.08, "ইঞ্জিন লোড হচ্ছে…");
+      return loadEngine().then(function(){
+        setStep(1,"done"); setStep(2,"doing");
+        return runEnginePatch(s);
+      });
+    }).catch(function(err){
+      failPatch(err);
+    }).then(function(){
+      endBusy();
+    });
+  });
+
+  $("againBtn").addEventListener("click", function(){
+    result.classList.remove("show");
+    $("outPreview").removeAttribute("src");
+    progressWrap.classList.remove("show");
+    file = null; fileBuf = null; prebuilt = null; prebuiltTail = "";
+    hideEngineWarn();
+    filebar.classList.remove("show");
+    opts.hidden = true;
+    drop.style.display = "";
+    refreshPatchBtn();
+    window.scrollTo({ top: $("patcher").offsetTop - 80, behavior:"smooth" });
+  });
+
+  /* Speed rule: the ~31 MB FFmpeg engine is downloaded ONLY when the
+     user enables re-encode, or as a fallback for a file the fast
+     re-wrap cannot handle. The default patch never downloads it. */
+})();
+</script>
+</body>
+</html>
